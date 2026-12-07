@@ -159,7 +159,130 @@
           </div>
 
           <article class="post post--text">
-            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10">Oct 2026</time></header>
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-12-07">Dec 7, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">The diff goes into the assembly, and the picks get slimmer</h3>
+              <p>This week the mounts met the rest of the car. Randall built the diff, both center mounts and both engine mounts into his SolidWorks assembly, and the diff came out cutting into the sprocket-side bearing. I measured his export and found two causes. The two engine mounts put the diff axis 1.16 mm apart along the shim face, and the bearing centers sat 169.66 mm apart against the 172.5 mm the diff needs.</p>
+              <p>Randall chose both fixes. The two bar-bolt holes on the sprocket-side engine mount moved 1.156 mm, and that side’s spacers to the engine block grow from 8.635 to 11.475 mm to close the 2.84 mm gap. The re-drilled mount passes its bolted check at 136 MPa, and at 138 MPa on the longer spacers, against the 164 MPa fatigue mark, so it needed no new optimization.</p>
+              <p>He also asked whether the center mounts could keep a full-width washer seat on top but slim down to the engine mount’s narrower face where the two bolt together. They can, with one condition: a square step fails by 0.9 MPa at its sharp corner, and the same step with a 3 mm corner radius passes with 24% margin. The final parts need a blended radius at every one of those steps.</p>
+              <ul class="bullets">
+                <li><strong>Sprocket-side center mount:</strong> 247 g, 16 g lighter with the slim flange, passing at 123 MPa. A further trimmed version at 239 g, with an even ring wall, also passes at 115 MPa.</li>
+                <li><strong>Exhaust-side center mount:</strong> 125 g, passing at 153 MPa. It needs a 1/8 in tool, so the 171 g version stays ready in case the machine shop prefers 1/4 in.</li>
+                <li><strong>Sprocket-side engine mount:</strong> 279 g with the moved holes, passing at 136 MPa.</li>
+                <li><strong>Exhaust-side engine mount:</strong> 152 g, unchanged.</li>
+              </ul>
+              <p>Both center mounts also got back the two small circlip notches measured from VU16’s parts. On the tooling side, our pocketing tool now smooths its own outlines: it cuts lone bumps, fills lone notches and holds the thin wall around the bearing ring to one thickness, which took one test shape from 676 faces to 504 for about 2.6 g. Randall and I also drafted a picture booklet of the four picks for the team sponsor that will machine them.</p>
+              <p>All of these numbers are preliminary: the loads are assumed, each check ran on a single mesh, and clearances on the car are still unchecked.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">FEA</span><span class="tag">Ansys</span><span class="tag">SolidWorks</span><span class="tag">Assembly fit</span><span class="tag">7075-T6</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-12-05">Dec 5, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">All four mounts pass the bolted check with the real washers</h3>
+              <p>For the first time, every one of the four mounts has a machinable shape that passes the full bolted check: preloaded bolts, contact at the shim faces and the 12.7 mm washers Randall will use on the car, at the 34-tooth sprocket loads.</p>
+              <ul class="bullets">
+                <li><strong>Sprocket-side center mount:</strong> 263 g, 108 MPa against the 164 MPa mark.</li>
+                <li><strong>Exhaust-side center mount:</strong> 126 g from Randall’s nTop shape, 154 MPa on the finer mesh.</li>
+                <li><strong>Sprocket-side engine mount:</strong> 279 g, 137 MPa.</li>
+                <li><strong>Exhaust-side engine mount:</strong> 152 g, 153 MPa.</li>
+              </ul>
+              <p>The last one changed on the way. Randall noticed that the raised washer seats I had added to the exhaust-side engine mount would force thicker plate than the 3/8 in stock it’s drawn from. The same shape without them passes slightly better, 153 MPa against 161, so the seats came off.</p>
+              <p>The four picks now carry official revision names in the team’s CAD share. Beside each one sits its raw optimizer shape as a clean solid with exact bores, shim faces and bolt holes, so Randall can build the car assembly before the machining details are settled. Those are placeholders only and have no stress check of their own.</p>
+              <p>Preliminary: assumed loads, assumed engine-mount spacer lengths, and no clearance check on the car yet.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">FEA</span><span class="tag">Ansys</span><span class="tag">Bolted joints</span><span class="tag">7075-T6</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-12-01">Dec 1, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">A 126 g center mount from Randall’s nTop shape</h3>
+              <p>Randall has been learning nTop and ran his own topology optimization on the exhaust-side center mount, which came out at 111 g. I ran that shape through our pocketing tool with a 1/8 in bull-nose end mill, added the same 14 mm washer seats as the current pick, and put it through the bolted check.</p>
+              <p>It weighs 126.2 g and passes at 144 MPa, a 12% margin under the 164 MPa mark, and it’s 45 g lighter than the 171 g pick. It only becomes the lead if the machine shop agrees to a 1/8 in tool.</p>
+              <p>The other three nTop shapes didn’t make it. Their pocketed builds failed, and so did the raw nTop shapes themselves. nTop’s own stress numbers are a useful screen, but the bolted Ansys check stays the gate.</p>
+              <p>Preliminary: assumed loads, and the washer seats haven’t been checked for clearance.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">nTop</span><span class="tag">Topology optimization</span><span class="tag">FEA</span><span class="tag">Ansys</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-11-23">Nov 23, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">machinify: from an optimizer shape to pockets a mill can cut</h3>
+              <p>Topology optimizers hand back organic shapes. A 3-axis mill wants flat-floored pockets cut from two faces with one tool. I looked for an off-the-shelf tool in Ansys, Inspire or Fusion that converts one into the other with a chosen end mill, corner radius and pass depth, and didn’t find one, so on Nov 16 I started building one. We call it machinify.</p>
+              <p>It’s a small local web app. You load the optimized shape and the blank, pick the tool size, end shape, pass depth and number of passes, and it previews the pocketed part and its weight. It then builds the real solid, with a SolidWorks macro that redraws every pocket as a sketch and a cut, so each depth stays one editable number in Randall’s CAD.</p>
+              <p>The first version had a flaw an independent review caught: the final CAD didn’t match the preview Randall was tuning. On the sprocket-side center mount the two weights agreed, but the CAD carried 18 g of material the preview never showed and lacked 18 g it did. I rebuilt the route so the final CAD is drawn straight from the preview. The same part now lands within 0.7 g added and 1.5 g removed, with 478 faces instead of 1,498 and no overhangs.</p>
+              <p>The tool for these parts isn’t settled yet, because it depends on what the machine shop will run. So machinify has to work at any setting, and I now judge every change on a sweep, not one build: 948 of 948 settings come out clean across four shapes, from 1/8 to 1/2 in tools, flat and bull-nose, 1 to 12 passes.</p>
+              <p>This is geometry only. Nothing built this way counts until it passes its own bolted stress check.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">Python</span><span class="tag">Design for manufacturing</span><span class="tag">CNC machining</span><span class="tag">SolidWorks</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-11-21">Nov 21, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">Washers under every bolt change the answer</h3>
+              <p>Two modeling upgrades this week, and one of them failed a part that had been passing.</p>
+              <p>The first is a bolted model of the engine mounts: 7075 spacers to the block, preloaded M10 and bar bolts, and hardened washers under every head and nut. It reads well below the simpler checks I had been using. With it, a larger radius on one small window corner let the sprocket-side engine mount drop a full optimizer step, to 279 g, passing at 157 MPa. The exhaust-side engine mount, with its shim face trimmed to match its center mount, passes at 152 MPa and 152 g.</p>
+              <p>The second is the washers themselves. Randall confirmed there’s a washer under every bolt head and nut, 12.7 mm across on the bar bolts. The exhaust-side center mount had passed at 138 MPa with bare bolt heads. With the real washer it fails at 182 MPa, because the washer overhangs the thin lug and its rim lands at the foot of a sharp wall. A 14 mm flat seat under each washer fixes it: 171 g, passing at 147 MPa.</p>
+              <p>The smooth PolyNURBS versions of the center mounts did worse with washers, because their surfaces bulge slightly past the seat plane. The lesson for any organic shape is to cut a real spot face at every bolt seat after the surface fit.</p>
+              <p>Preliminary: assumed loads and spacer lengths, and the new washer seats haven’t been checked for clearance.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">FEA</span><span class="tag">Ansys</span><span class="tag">Bolted joints</span><span class="tag">Contact modeling</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-11-18">Nov 18, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">Two routes to a machinable center mount</h3>
+              <p>The optimizer’s shapes aren’t drawings. This week we tried two ways of turning the center mount leads into parts a mill can cut.</p>
+              <p>The first is flat pockets. I draw each pocket as the area a 1/4 in end mill can actually reach, so every inside corner is at least the tool radius. Both center mounts pass their bolted checks this way: the exhaust side at 169 g and 142 MPa, and the sprocket side at 280 g and 110 MPa, against the 164 MPa mark. The sprocket-side part first failed on a single notch beside a bolt seat, and rebuilding that one corner was enough.</p>
+              <p>The second is smooth surfaces. Randall wrapped the sprocket-side optimizer shape in PolyNURBS in Altair Inspire, and I cut the exact bearing ring, circlip groove, shim flange and bolt seats back into it. At 219 g it failed at the neck between the top bolt boss and the arm, 189 MPa. A 12 mm radius gusset in that corner brought it to 141 MPa at 223 g.</p>
+              <p>That’s 57 g lighter than the flat-pocket part, but it needs 3D surfacing with a ball end mill, and we don’t know yet whether the machine shop will take that on. For now both routes stay open.</p>
+              <p>Preliminary: experimental shapes at assumed loads, with clearances unchecked.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">Design for manufacturing</span><span class="tag">PolyNURBS</span><span class="tag">Altair Inspire</span><span class="tag">FEA</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-11-14">Nov 14, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">A 34-tooth sprocket, and Randall’s traced engine mounts</h3>
+              <p>The final drive is now confirmed at 34/11, down from a 36-tooth rear sprocket. Traction sets our loads, so a smaller sprocket means more chain pull: about 9.5 kN at the design factor, which puts 11.1 kN on the sprocket-side mount and 1.6 kN on the exhaust side. Every check from here on uses those loads.</p>
+              <p>Randall traced both engine mounts into CAD as flat plates. For his design presentation I checked them at the new loads. The sprocket-side engine mount, 325 g, passes all 23 load steps with a worst case of 158 MPa against the 164 MPa mark. The exhaust-side one, 174 g, passes at 117 MPa.</p>
+              <p>Then I gave the optimizer his traced parts as the design space, so it could only remove material from inside his outlines, with pockets opening on one face. On the exhaust side 135 g passes, 39 g under the trace, and 120 g fails. On the sprocket side 300 g passes, 280 g sits exactly on the mark and 260 g fails. Every sprocket-side step peaks at the same small corner radius, so a larger fillet there is the next lever.</p>
+              <p>The <a href="vu18-gallery.html">VU18 Design Gallery</a> also went up today, with every iteration of each mount in date order.</p>
+              <p>Preliminary: assumed loads, and the optimizer shapes still have to be traced and re-checked.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">Load cases</span><span class="tag">Topology optimization</span><span class="tag">OptiStruct</span><span class="tag">FEA</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-11-11">Nov 11, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <div class="post-body">
+              <h3 class="post-title">A mirrored part, a second optimizer, and the printed eccentric study</h3>
+              <p>Three things from the first part of November.</p>
+              <p>An orientation check caught a wrong-handed part. I confirm which way every model sits on the car from its solved motion before trusting it. For the sprocket-side center mount, Randall confirmed that the thin braking arm belongs on top, which meant the part as drawn was a mirror image of what the car needs. Installed that way it failed at 219 MPa. Randall exported the mirrored version, 299 g against 479 g solid, and it passes. He then centered the bearing seat on the plate, which removed an offset bending load. The 220 g optimizer shape on that blank passes with margin and goes half as far out of round.</p>
+              <p>We compared optimizers. On the same mesh, Altair OptiStruct reaches the same stress and bearing-seat motion as Ansys about 37 g lighter on the exhaust-side center mount, in minutes, where Ansys takes about an hour. The workflow is now OptiStruct for topology and Ansys for the bolted contact checks.</p>
+              <p>The printed eccentric mount study gave an honest “no.” VU18 could swap its shim stack for a 3D-printed eccentric bearing carrier that adjusts chain tension with a wrench. The lightest printed pair that meets the stiffness limit is 488 g in Scalmalloy. With rings and locks that’s about 975 to 995 g, against 840 to 990 g for today’s machined set. That’s parity, so the gain would be easier adjustment and not weight. The study is on hold while the machined mounts get finished.</p>
+              <p>Randall also corrected the diff bearing spacing to 172.5 mm, center to center. The 160 mm we had been using was the distance between the bearing shoulders.</p>
+              <p>Preliminary throughout: assumed loads, and the printed study used shape studies and literature fatigue values, not test data.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">Topology optimization</span><span class="tag">OptiStruct</span><span class="tag">Ansys</span><span class="tag">Additive manufacturing</span></footer>
+          </article>
+
+          <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10-29">Oct 29, 2026</time></header>
             <p class="post-author">Author <strong>CHAD</strong></p>
             <figure class="post-media" data-zoom>
               <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Renders: topology-optimized differential mounts" style="--post-ar: 16 / 10">
@@ -209,7 +332,7 @@
           </article>
 
           <article class="post post--text">
-            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10">Oct 2026</time></header>
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10-07">Oct 7, 2026</time></header>
             <p class="post-author">Author <strong>CHAD</strong></p>
             <figure class="post-media" data-zoom>
               <div class="post-photo"><img src="../assets/img/vu18-to-practice-am-640.jpg" srcset="../assets/img/vu18-to-practice-am-640.jpg 640w, ../assets/img/vu18-to-practice-am-865.jpg 865w"
@@ -227,7 +350,7 @@
           </article>
 
           <article class="post post--text">
-            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10">Oct 2026</time></header>
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10-06">Oct 6, 2026</time></header>
             <p class="post-author">Author <strong>CHAD</strong></p>
             <div class="post-body">
               <h3 class="post-title">First scripted material sweep runs, and matches the hand-built model</h3>
@@ -239,7 +362,7 @@
           </article>
 
           <article class="post post--text">
-            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10">Oct 2026</time></header>
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-10-06">Oct 6, 2026</time></header>
             <p class="post-author">Author <strong>CHAD</strong></p>
             <div class="post-body">
               <h3 class="post-title">Building a scripted simulation workflow for the diff mounts</h3>
