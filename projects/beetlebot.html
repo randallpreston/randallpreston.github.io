@@ -130,12 +130,12 @@
             </ol>
           </nav>
           <h1 id="page-title" class="page-title">BeetleBot</h1>
-          <p class="lede">BeetleBot is the design competition in ME 2505 at Villanova this semester. My design is a 3 lb combat robot with a flexible printed shell over a rigid printed chassis, a spinning blade up front, and titanium and composite armor where the hits land.</p>
+          <p class="lede">BeetleBot was the design competition in ME 2505 at Villanova this semester. My design, a bot named Terry, is a 3 lb combat robot with a flexible printed shell over a rigid printed chassis, a spinning blade up front, and titanium and composite armor where the hits land.</p>
           <dl class="meta-grid">
             <div><dt>Type</dt><dd>Course design competition, ME 2505</dd></div>
             <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
             <div><dt>Institution</dt><dd>Villanova University</dd></div>
-            <div><dt>Status</dt><dd>In progress</dd></div>
+            <div><dt>Status</dt><dd>Complete</dd></div>
           </dl>
           <div class="actions updates-actions">
             <a class="btn btn-secondary" href="beetlebot-updates.html">Project Updates</a>
@@ -160,8 +160,8 @@
           <div>
             <h2 id="challenge-title" class="section-title">The challenge</h2>
             <div class="prose">
-              <p>Each robot has to do three things: run a time trial, get through an obstacle course, and survive a battle against other robots and the arena’s high-speed blades. That pulls the design in different directions. It has to be quick and easy to drive, and it also has to take hits.</p>
-              <p>The limits are tight. The robot can weigh no more than 3 lb, the battery can’t go over 12 V, and the budget is about $100, so most of the build uses parts and materials already on hand.</p>
+              <p>Each robot had to do three things: run a time trial, get through an obstacle course, and survive a battle against other robots and the arena’s high-speed blades. That pulled the design in different directions. It had to be quick and easy to drive, and it also had to take hits.</p>
+              <p>The limits were tight. The robot could weigh no more than 3 lb, the battery couldn’t go over 12 V, and the budget was about $100, so most of the build used parts and materials already on hand.</p>
             </div>
           </div>
           <div class="split-aside">
@@ -271,9 +271,9 @@
           <div>
             <h2 id="armor-title" class="section-title">Armor</h2>
             <div class="prose">
-              <p>The armor plan puts each material where it does the most good. The front wedge and the sides, which face opponents’ weapons and the arena blades, get 1.0 mm Grade 5 titanium over the TPU: a hard face to stop the blade, with a soft layer behind it to soak up the impact.</p>
-              <p>The back gets a Kevlar and carbon-fiber plate about 1 mm thick, laid up Kevlar, carbon, carbon, Kevlar and cured flat under vacuum. Every plate is bolted through the shell rather than bonded to it.</p>
-              <p>Weight is the open question. My estimate for the full build is 1,350 to 1,450 g against the 1,361 g limit, so I’m weighing the printed parts first and letting that decide how much armor goes on.</p>
+              <p>The armor puts each material where it does the most good. The front wedge and the sides, which face opponents’ weapons and the arena blades, have 1.0 mm Grade 5 titanium over the TPU: a hard face to stop the blade, with a soft layer behind it to soak up the impact.</p>
+              <p>The rest of the armor is Kevlar and carbon-fiber plate about 1 mm thick, laid up and cured flat under vacuum. The plates are bolted through the shell rather than bonded to it.</p>
+              <p>Weight was the constraint to watch. My estimate for the full build was 1,350 to 1,450 g against the 1,361 g limit, which left little room to add armor.</p>
             </div>
           </div>
           <div class="split-aside">
@@ -291,12 +291,53 @@
       </div>
     </section>
 
-    <!-- ===== Status ===== -->
-    <section class="section" aria-labelledby="progress-title">
+    <!-- ===== The competition ===== -->
+    <section class="section" aria-labelledby="competition-title">
       <div class="container">
-        <div class="notice">
-          <h2 id="progress-title">More coming as the build goes on</h2>
-          <p>Build photos, testing and the competition results will be added here as they happen.</p>
+        <h2 id="competition-title" class="section-title">The competition</h2>
+        <div class="prose">
+          <p>While manufacturing and assembly went smoothly, with Terry scoring well on the skills tests, even earning extra credit for pushing more than the required weight for full credit, the competition didn’t go quite as expected. In the first round, our bot was taking the fight right to the competitors, doing some decent damage to one. My driving was able to keep us largely away from the spinning arena blades, which were causing some pretty awesome carnage on the less fortunate bots.</p>
+          <p>However, I got a little too aggressive and took a glancing blow at the end of the round, and while the armor held strong, I believe the angle caused most of the force to travel through the plating instead of into the TPU shell, so the shock was enough to knock the ground wire loose from our battery pack. This was a simple enough fix, and took only a few minutes of soldering, but unfortunately when we powered back up we were unable to repair the radio receiver to our controller, even though everything was on. This meant that for the second round, Terry was essentially arena decoration.</p>
+          <p>After our efforts to repair the controller, flipping through all the settings and resetting power multiple times were unsuccessful, I was hoping that a competitor would at least push us into the blades so our composite armor plating could see a couple real hits. (Un)fortunately, our compact anti-wedge design proved too difficult for the other competitors to move, with the bot that would eventually go on to win the whole competition unable to push the stationary Terry across the arena into the blade after dispatching the third combatant. Overall, I was happy everything worked initially, and just with getting to show off our design, with many of my peers seeking us out in the staging area, curious about “the Kevlar bot.”</p>
+        </div>
+
+        <div class="gallery" style="margin-top: clamp(40px, 5vw, 72px);">
+          <figure style="--ar: 0.75;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-armor-hit-640.jpg"
+                   srcset="../assets/img/beetlebot-armor-hit-640.jpg 640w, ../assets/img/beetlebot-armor-hit-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 25vw, 100vw" width="640" height="853" loading="lazy" decoding="async"
+                   alt="Close-up of the robot’s front corner after the fight: the titanium plate is gouged and bent at the edge, with frayed Kevlar showing underneath">
+            </div>
+            <figcaption class="figure-caption">The front corner after the glancing blow. The armor held.</figcaption>
+          </figure>
+          <figure style="--ar: 0.75;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-electronics-fix-640.jpg"
+                   srcset="../assets/img/beetlebot-electronics-fix-640.jpg 640w, ../assets/img/beetlebot-electronics-fix-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 25vw, 100vw" width="640" height="853" loading="lazy" decoding="async"
+                   alt="The robot with its lid open, showing the wiring, speed controllers, battery holder and the radio receiver with its light on">
+            </div>
+            <figcaption class="figure-caption">Our battery ground-wire fix worked and everything powered back up, before the receiver issue we couldn’t track down.</figcaption>
+          </figure>
+          <figure style="--ar: 0.75;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-terry-front-640.jpg"
+                   srcset="../assets/img/beetlebot-terry-front-640.jpg 640w, ../assets/img/beetlebot-terry-front-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 25vw, 100vw" width="640" height="853" loading="lazy" decoding="async"
+                   alt="The finished robot held in one hand, seen from the front: titanium on the wedge and sides, a Kevlar top and hazard tape on the edges">
+            </div>
+            <figcaption class="figure-caption">Terry after the competition, with a scuff on the front titanium.</figcaption>
+          </figure>
+          <figure style="--ar: 0.75;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-terry-lid-640.jpg"
+                   srcset="../assets/img/beetlebot-terry-lid-640.jpg 640w, ../assets/img/beetlebot-terry-lid-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 25vw, 100vw" width="640" height="853" loading="lazy" decoding="async"
+                   alt="Top of the robot: a yellow Kevlar lid with “PUT IT IN REVERSE TERRY” written on it in marker">
+            </div>
+            <figcaption class="figure-caption">The Kevlar lid, with Terry’s name on it.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
