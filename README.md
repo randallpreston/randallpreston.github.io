@@ -8,7 +8,7 @@ about.html              More About Me: social-style feed of photos and posts (li
 projects/
   vu17.html             VU17 Design & Manufacturing (aero + drivetrain)
   vu18.html             VU18 Drivetrain Design
-  beetlebot.html        BeetleBot (write-up template inside, in an HTML comment)
+  beetlebot.html        BeetleBot (ME 2505 combat robot design, with CAD renders)
   me3-lab.html          ME³ Lab research
   vu18-updates.html     Update feeds for the ongoing projects, opened by the "Project Updates"
   beetlebot-updates.html  button on each overview page. Posts use the same templates as
@@ -59,6 +59,9 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
   pages (for example `styles.css?v=20261023` to `?v=20261105`). Browsers and GitHub Pages cache those files for a
   while, and a new `?v=` makes them fetch the new version right away.
 - **Résumé:** replace `assets/Randall-Preston-Resume.pdf` with a file of the same name.
+- **Header monogram:** the RP sprocket is an inline `<svg class="brand-mark">` in the header of all ten pages (letters
+  are Big Shoulders outlines, colors come from the `.brand-mark` rules in `styles.css`). `assets/img/favicon.svg` is
+  the same drawing with fixed colors. Change all ten pages and the favicon together.
 - **New photos:** drop the original in `Media/`, then run
   ```
   powershell -ExecutionPolicy Bypass -File tools\optimize-images.ps1 -Source Media\my-photo.jpg -Name vu18-diff-mount
@@ -67,5 +70,5 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
   narrower than 1280 px, the second file is named with its real width; the script prints the names). Copy an existing
   `<figure data-zoom>` block from `projects/vu17.html` and point it at the new files. Set `--ar` to width ÷ height
   so gallery rows line up.
-- **Replace a blueprint placeholder** (BeetleBot, ME³; VU18 now uses a render of the sprocket-side center mount, and its old `vu18-blueprint.svg` is kept unused): swap the `.svg` `src` for your photo or CAD render,
+- **Replace a blueprint placeholder** (ME³; VU18 and BeetleBot now use CAD renders, and their old `vu18-blueprint.svg` and `beetlebot-blueprint.svg` are kept unused): swap the `.svg` `src` for your photo or CAD render,
   on both the home-page card and the project page.
