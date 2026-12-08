@@ -260,27 +260,15 @@ strong { font-weight: 700; color: var(--c-text); }
   text-decoration: none;
 }
 
-.brand-mark { width: 40px; height: 40px; color: var(--c-text); --brand-accent: var(--c-accent); }
-
-.brand-text { display: flex; flex-direction: column; line-height: 1; }
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.3125rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-.brand-sub {
-  margin-top: 3px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--c-accent);
-}
+/* Monogram: RP in Big Shoulders on a roller-chain sprocket, no name beside it (2026-12-08) */
+.brand-mark { display: block; width: 44px; height: 44px; }
+.brand-mark .bm-sprocket { fill: var(--c-navy); }
+.brand-mark .bm-ring { fill: none; stroke: var(--c-vu-blue); stroke-opacity: 0.35; stroke-width: 1; }
+.brand-mark .bm-r { fill: var(--c-on-accent); }
+.brand-mark .bm-p { fill: var(--c-vu-blue); }
 
 @media (min-width: 1024px) {
-  .brand-mark { width: 46px; height: 46px; }
-  .brand-name { font-size: 1.4375rem; }
+  .brand-mark { width: 52px; height: 52px; }
 }
 
 .primary-nav { display: none; }
@@ -835,6 +823,17 @@ strong { font-weight: 700; color: var(--c-text); }
 }
 
 .card-grid--toc .card-media { aspect-ratio: 16 / 9; }
+
+/* Home project cards: taller frames so the whole VU17 photo shows, and the navy renders
+   sit uncropped on navy, with their top and bottom edges faded into it */
+.card-grid--4 .card-media { aspect-ratio: 9 / 8; }
+.card-media.card-media--render { display: flex; align-items: center; background: #041d4f; } /* the renders' edge navy */
+.card-media.card-media--render img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
+}
 
 @media (min-width: 1024px) {
   .card-grid--toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
