@@ -59,6 +59,9 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
   pages (for example `styles.css?v=20261023` to `?v=20261105`). Browsers and GitHub Pages cache those files for a
   while, and a new `?v=` makes them fetch the new version right away.
 - **Résumé:** replace `assets/Randall-Preston-Resume.pdf` with a file of the same name.
+- **Header monogram:** the RP sprocket is an inline `<svg class="brand-mark">` in the header of all ten pages (letters
+  are Big Shoulders outlines, colors come from the `.brand-mark` rules in `styles.css`). `assets/img/favicon.svg` is
+  the same drawing with fixed colors. Change all ten pages and the favicon together.
 - **New photos:** drop the original in `Media/`, then run
   ```
   powershell -ExecutionPolicy Bypass -File tools\optimize-images.ps1 -Source Media\my-photo.jpg -Name vu18-diff-mount
