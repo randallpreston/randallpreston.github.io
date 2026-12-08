@@ -824,6 +824,17 @@ strong { font-weight: 700; color: var(--c-text); }
 
 .card-grid--toc .card-media { aspect-ratio: 16 / 9; }
 
+/* Home project cards: taller frames so the whole VU17 photo shows, and the navy renders
+   sit uncropped on navy, with their top and bottom edges faded into it */
+.card-grid--4 .card-media { aspect-ratio: 9 / 8; }
+.card-media.card-media--render { display: flex; align-items: center; background: #041d4f; } /* the renders' edge navy */
+.card-media.card-media--render img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
+}
+
 @media (min-width: 1024px) {
   .card-grid--toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
