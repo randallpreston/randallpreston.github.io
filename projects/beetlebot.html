@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BeetleBot | Randall Preston</title>
-  <meta name="description" content="BeetleBot: a design competition for an engineering course at Villanova University.">
+  <meta name="description" content="BeetleBot: Randall Preston’s 3 lb combat robot for the ME 2505 design competition at Villanova University.">
   <meta name="theme-color" content="#e8ebee">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://randallpreston.github.io/projects/beetlebot.html">
   <meta property="og:title" content="BeetleBot | Randall Preston">
-  <meta property="og:description" content="A design competition for an engineering course at Villanova University.">
+  <meta property="og:description" content="A 3 lb combat robot for the ME 2505 design competition at Villanova University.">
   <meta property="og:image" content="https://randallpreston.github.io/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,9 +130,9 @@
             </ol>
           </nav>
           <h1 id="page-title" class="page-title">BeetleBot</h1>
-          <p class="lede">BeetleBot is a design competition for one of my engineering courses at Villanova this semester.</p>
+          <p class="lede">BeetleBot is the design competition in ME 2505 at Villanova this semester. My design is a 3 lb combat robot with a flexible printed shell over a rigid printed chassis, a spinning blade up front, and titanium and composite armor where the hits land.</p>
           <dl class="meta-grid">
-            <div><dt>Type</dt><dd>Course design competition</dd></div>
+            <div><dt>Type</dt><dd>Course design competition, ME 2505</dd></div>
             <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
             <div><dt>Institution</dt><dd>Villanova University</dd></div>
             <div><dt>Status</dt><dd>In progress</dd></div>
@@ -143,44 +143,161 @@
         </div>
         <figure>
           <div class="media-frame">
-            <img src="../assets/img/beetlebot-blueprint.svg" width="1600" height="1000"
-                 alt="BeetleBot placeholder graphic. Photos and CAD will be added as the project progresses">
+            <img src="../assets/img/beetlebot-assembly-1600.jpg"
+                 srcset="../assets/img/beetlebot-assembly-800.jpg 800w, ../assets/img/beetlebot-assembly-1600.jpg 1600w"
+                 sizes="(min-width: 1024px) 45vw, 100vw" width="1600" height="1000" fetchpriority="high"
+                 alt="3D render of the BeetleBot: a low gray box with a sloped wedge front, a slot in the middle of the wedge for the blade, and a flat lid held by five bolts">
           </div>
+          <figcaption class="figure-caption">The printed parts assembled: TPU shell, PETG chassis and PETG lid. Rendered from the print files, without the armor, motors or blade.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ===== In-progress notice ===== -->
+    <!-- ===== The challenge ===== -->
+    <section class="section" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="challenge-title" class="section-title">The challenge</h2>
+            <div class="prose">
+              <p>Each robot has to do three things: run a time trial, get through an obstacle course, and survive a battle against other robots and the arena’s high-speed blades. That pulls the design in different directions. It has to be quick and easy to drive, and it also has to take hits.</p>
+              <p>The limits are tight. The robot can weigh no more than 3 lb, the battery can’t go over 12 V, and the budget is about $100, so most of the build uses parts and materials already on hand.</p>
+            </div>
+          </div>
+          <div class="split-aside">
+            <h3 class="subhead">Constraints</h3>
+            <div class="data-row">
+              <div class="data-item">
+                <p class="data-value">3<span class="unit">lb</span></p>
+                <p class="data-label">Weight limit (1,361 g), beetleweight class</p>
+              </div>
+              <div class="data-item">
+                <p class="data-value">12<span class="unit">V</span></p>
+                <p class="data-label">Maximum battery voltage</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Design ===== -->
+    <section class="section" aria-labelledby="design-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="design-title" class="section-title">The design</h2>
+          </div>
+          <p class="section-intro">An 8 × 8 × 3.25 in wedge built from three printed parts. The soft shell absorbs impacts, and the stiff chassis inside it keeps the motors lined up.</p>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <h3>TPU shell</h3>
+            <p>The outer shell is printed solid in 95A TPU, a flexible plastic that deforms and springs back instead of cracking. The front is a wedge with two forks, and the blade spins in the gap between them. Walls run 2.5 to 3.5 mm, with 5 mm forks.</p>
+          </article>
+          <article class="focus-card">
+            <h3>PETG chassis</h3>
+            <p>The base plate, five posts, two ramp blocks and the drive motor holder print as one rigid PETG part. The posts stop 0.3 mm short of the lid, so tightening the bolts clamps the shell between the chassis and the lid.</p>
+          </article>
+          <article class="focus-card">
+            <h3>Removable lid</h3>
+            <p>A PETG lid drops onto a ledge in the shell and sits flush with the top. Five M3 bolts into nuts captured in the posts hold it down, so the electronics are five bolts away.</p>
+          </article>
+        </div>
+
+        <div class="gallery" style="margin-top: clamp(40px, 5vw, 72px);">
+          <figure style="--ar: 1;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-exploded-640.jpg"
+                   srcset="../assets/img/beetlebot-exploded-640.jpg 640w, ../assets/img/beetlebot-exploded-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 25vw, 100vw" width="640" height="640" loading="lazy" decoding="async"
+                   alt="Exploded render: the lid floats above the gray shell, which floats above the blue chassis plate with its posts and two wheels">
+            </div>
+            <figcaption class="figure-caption">Exploded view: lid, shell and chassis.</figcaption>
+          </figure>
+          <figure style="--ar: 1.333;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-chassis-640.jpg"
+                   srcset="../assets/img/beetlebot-chassis-640.jpg 640w, ../assets/img/beetlebot-chassis-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 33vw, 100vw" width="640" height="480" loading="lazy" decoding="async"
+                   alt="Render of the blue chassis: a flat plate with five posts, two motor cradles between two wheels, two ramp blocks and a small cradle for the weapon motor">
+            </div>
+            <figcaption class="figure-caption">The chassis with its motor cradles, posts and ramp blocks. The wheels are shown as plain discs.</figcaption>
+          </figure>
+          <figure style="--ar: 1.333;" data-zoom>
+            <div class="media-frame">
+              <img src="../assets/img/beetlebot-lid-off-640.jpg"
+                   srcset="../assets/img/beetlebot-lid-off-640.jpg 640w, ../assets/img/beetlebot-lid-off-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 33vw, 100vw" width="640" height="480" loading="lazy" decoding="async"
+                   alt="Render from behind with the lid removed, looking down into the shell at the chassis, posts and motor cradles">
+            </div>
+            <figcaption class="figure-caption">From the back with the lid off.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Drive, weapon, electronics ===== -->
+    <section class="section" aria-labelledby="systems-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="systems-title" class="section-title">Drive, weapon and electronics</h2>
+            <div class="prose">
+              <p>Two FingerTech Mega Spark brushless gearmotors drive the robot, one per wheel, mounted in line across the chassis. The wheels are my own printed PETG design, about 3 in across with grip tape for traction. They stick out 4 mm through slots in the bottom plate, so the shell covers everything else.</p>
+              <p>The weapon is a 2.5 in blade spun by a FingerTech FT1806 brushless motor. It sits in the gap between the shell’s two forks, with the motor in a printed cradle beside it.</p>
+              <p>My first battery choice was a 4S LiPo, but it reads 16.8 V fully charged, which breaks the 12 V rule. I switched to an AA pack and checked that it fits standing on edge in front of the drive motors.</p>
+            </div>
+          </div>
+          <div class="split-aside">
+            <h3 class="subhead">Parts</h3>
+            <ul class="spec-list">
+              <li class="has-note"><span>Drive</span><span class="sub">2 × FingerTech Mega Spark brushless gearmotors</span></li>
+              <li class="has-note"><span>Weapon</span><span class="sub">2.5 in blade on a FingerTech FT1806</span></li>
+              <li class="has-note"><span>Power</span><span class="sub">AA battery pack, under 12 V</span></li>
+              <li class="has-note"><span>Control</span><span class="sub">Spektrum DX5e transmitter and AR620 receiver, three ESCs</span></li>
+              <li class="has-note"><span>Hardware</span><span class="sub">M3 bolts and captured nuts, with blue threadlocker</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Armor ===== -->
+    <section class="section" aria-labelledby="armor-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="armor-title" class="section-title">Armor</h2>
+            <div class="prose">
+              <p>The armor plan puts each material where it does the most good. The front wedge and the sides, which face opponents’ weapons and the arena blades, get 1.0 mm Grade 5 titanium over the TPU: a hard face to stop the blade, with a soft layer behind it to soak up the impact.</p>
+              <p>The back gets a Kevlar and carbon-fiber plate about 1 mm thick, laid up Kevlar, carbon, carbon, Kevlar and cured flat under vacuum. Every plate is bolted through the shell rather than bonded to it.</p>
+              <p>Weight is the open question. My estimate for the full build is 1,350 to 1,450 g against the 1,361 g limit, so I’m weighing the printed parts first and letting that decide how much armor goes on.</p>
+            </div>
+          </div>
+          <div class="split-aside">
+            <h3 class="subhead">Materials</h3>
+            <ul class="tag-list" aria-label="Materials">
+              <li class="tag">TPU 95A</li>
+              <li class="tag">PETG</li>
+              <li class="tag">Grade 5 titanium</li>
+              <li class="tag">Kevlar</li>
+              <li class="tag">Carbon fiber</li>
+            </ul>
+            <p class="footnote">The weight range is an estimate from CAD volumes and part specs, made before weighing the printed parts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Status ===== -->
     <section class="section" aria-labelledby="progress-title">
       <div class="container">
         <div class="notice">
-          <h2 id="progress-title">This page is being built alongside the project</h2>
-          <p>As the competition unfolds, this page will cover:</p>
-          <ul class="bullets">
-            <li>The competition brief, rules and constraints</li>
-            <li>My design concept, trade-offs and CAD</li>
-            <li>Build and testing</li>
-            <li>Competition results and lessons learned</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-secondary" href="../index.html#contact">Ask me about it</a>
-          </div>
+          <h2 id="progress-title">More coming as the build goes on</h2>
+          <p>Build photos, testing and the competition results will be added here as they happen.</p>
         </div>
-
-        <!--
-          TEMPLATE: when you're ready, replace the notice above with sections like this.
-          Copy the "split" + "gallery" patterns from vu17.html for photos.
-
-          <section class="section" aria-labelledby="challenge-title">
-            <h2 id="challenge-title" class="section-title">The challenge</h2>
-            <div class="prose"><p>What the competition asked for, the rules and constraints (size, weight, budget, time).</p></div>
-          </section>
-
-          02 / My role        - what you owned vs. what teammates owned
-          03 / Design         - concepts considered, why you picked the final one, CAD renders
-          04 / Build & test   - manufacturing methods, what broke, what you changed
-          05 / Results        - placement, scores, and one or two things you'd do differently
-        -->
       </div>
     </section>
 
