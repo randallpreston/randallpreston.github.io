@@ -208,34 +208,6 @@ strong { font-weight: 700; color: var(--c-text); }
 }
 
 
-/* ---------- Utility bar (top row, scrolls away) ---------- */
-.utility-bar { display: none; }
-
-@media (min-width: 1024px) {
-  .utility-bar { display: block; }
-}
-
-.utility-inner {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  height: 40px;
-}
-
-.utility-nav ul { display: flex; gap: 32px; }
-
-.utility-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-.utility-nav a:hover { color: var(--c-accent); }
-.utility-nav .icon { width: 14px; height: 14px; }
-
 /* ---------- Site header (sticky) ---------- */
 .site-header {
   position: sticky;
@@ -579,10 +551,125 @@ strong { font-weight: 700; color: var(--c-text); }
   font-size: 1.125rem;
 }
 
-/* ---------- Home: hero ---------- */
-/* The name on aluminum, then the drivetrain in a navy band whose top and bottom
-   edges fade into the page; the render's black background screens into the navy */
-.hero { padding-top: clamp(32px, 5vw, 80px); }
+/* ---------- Dark plate: the home hero, header and project list (2026-12-10) ----------
+   A navy-black ground with Villanova navy plates, after space and tech startup sites.
+   Anything inside .dark-plate takes these tokens; the rest of the page stays aluminum. */
+.dark-plate {
+  --c-bg: #001030;
+  --c-surface: #00205b;
+  --c-surface-2: #0a2c6e;
+  --c-border: #1f3c75;
+  --c-border-strong: #4a6aa6;
+  --c-accent: var(--c-vu-blue);
+  --c-accent-hover: #5fd0f5;
+  --c-on-accent: var(--c-navy);
+  --c-text: #f3f6fb;
+  --c-text-muted: #c3cfe4;
+  --c-text-subtle: #9fb1d1;
+  --c-focus: var(--c-vu-blue);
+  --mark-color: rgba(19, 181, 234, 0.75);
+  --sheet-line: rgba(195, 207, 228, 0.09);
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+/* Monogram on a dark plate: aluminum sprocket, navy R, blue P */
+.dark-plate .brand-mark .bm-sprocket { fill: #e8ebee; }
+.dark-plate .brand-mark .bm-r { fill: var(--c-navy); }
+.dark-plate .brand-mark .bm-ring { stroke: var(--c-navy); stroke-opacity: 0.25; }
+
+/* ---------- Latest update strip (home page, top) ---------- */
+.update-strip {
+  position: relative;
+  z-index: calc(var(--z-header) + 1);
+  background: var(--c-vu-blue);
+  color: var(--c-navy);
+  font-size: 0.875rem;
+}
+.update-strip a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  min-height: 44px;
+  padding-block: 11px;
+  text-decoration: none;
+}
+.update-strip .us-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.update-strip .us-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.update-strip a:hover .us-text { text-decoration-thickness: 2px; }
+.update-strip a:focus-visible { outline: 2px solid var(--c-navy); outline-offset: -2px; }
+
+/* ---------- Header: Résumé button on the right; on the home page it sits over the
+   dark hero and turns solid once the page scrolls (main.js adds .is-scrolled) ---------- */
+.header-cta { margin-left: auto; }
+.header-cta .btn { min-height: 42px; padding: 0 18px; font-size: 0.9375rem; }
+@media (max-width: 1023px) { .header-cta { display: none; } }
+
+.site-header.dark-plate {
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background-color var(--dur-2) ease-out, border-color var(--dur-2) ease-out;
+}
+.site-header.dark-plate.is-scrolled {
+  background: rgba(0, 16, 48, 0.94);
+  border-bottom-color: var(--c-border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* With the phone menu open the header goes solid and drops the blur: a backdrop-filter
+   would trap the fixed-position menu inside the header's own box */
+body.menu-open .site-header.dark-plate,
+.site-header.dark-plate:has(.menu-toggle[aria-expanded="true"]) {
+  background: var(--c-bg);
+  border-bottom-color: var(--c-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header.dark-plate .menu-toggle { border-color: var(--c-text); color: var(--c-text); }
+
+/* ---------- Drawing-sheet details: crosshairs on a frame's corners, faint column lines ---------- */
+.crosshairs { position: relative; }
+.crosshairs::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: 3;
+  pointer-events: none;
+  --p: linear-gradient(var(--mark-color), var(--mark-color));
+  background:
+    var(--p) 0 6px / 15px 1px no-repeat, var(--p) 6px 0 / 1px 15px no-repeat,
+    var(--p) 100% 6px / 15px 1px no-repeat, var(--p) calc(100% - 6px) 0 / 1px 15px no-repeat,
+    var(--p) 0 calc(100% - 6px) / 15px 1px no-repeat, var(--p) 6px 100% / 1px 15px no-repeat,
+    var(--p) 100% calc(100% - 6px) / 15px 1px no-repeat, var(--p) calc(100% - 6px) 100% / 1px 15px no-repeat;
+}
+
+.sheet-lines { position: relative; isolation: isolate; overflow: clip; }
+.sheet-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --gw: min(100%, var(--maxw));
+  background:
+    linear-gradient(to right, var(--sheet-line) 1px, transparent 1px)
+    calc((100% - var(--gw)) / 2 + var(--gutter)) 0 / calc((var(--gw) - 2 * var(--gutter)) / 4) 100% repeat-x;
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+
+/* ---------- Home: hero. The name and a short readout, the VU17 drivetrain edge to edge
+   on the dark plate (its black background lightens into the navy), then the intro ---------- */
+.home-hero {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: calc(var(--header-h) + clamp(24px, 3.5vw, 56px));
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.home-hero-top { display: grid; gap: 28px; }
+@media (min-width: 1024px) {
+  .home-hero-top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
 
 .display {
   font-size: var(--fs-display);
@@ -592,71 +679,217 @@ strong { font-weight: 700; color: var(--c-text); }
   text-transform: uppercase;
 }
 
-.hero .lede { max-width: 40ch; margin-top: 28px; }
-.hero .actions { margin-top: 32px; }
-
-@media (min-width: 1200px) {
-  .hero-content {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    column-gap: clamp(40px, 4vw, 72px);
-    align-items: end;
-  }
-  .hero-aside { padding-bottom: 0.6em; }
-  .hero .lede { margin-top: 0; font-size: 1.1875rem; }
-  .hero .actions { margin-top: 28px; }
+/* Who and what, set like a spec block */
+.readout { display: grid; min-width: min(100%, 380px); border-top: 1px solid var(--c-border); }
+.readout div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: 0.9375rem;
 }
+.readout dt { color: var(--c-text-subtle); }
+.readout dd { font-weight: 600; color: var(--c-text); }
 
-.hero-figure {
+.home-hero-figure {
   position: relative;
-  margin-top: clamp(0px, 1vw, 16px);
+  margin-block: clamp(8px, 2vw, 24px);
   aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
-
-.hero-figure::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--navy-band);
-}
-
-.hero-figure img {
-  position: relative;
-  z-index: 1;
+@media (min-width: 768px) { .home-hero-figure { aspect-ratio: 16 / 6.2; } }
+.home-hero-figure img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 51%;
-  mix-blend-mode: lighten; /* the render's black background takes on the band behind it */
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
-
-@media (min-width: 768px) {
-  .hero-figure { aspect-ratio: 16 / 6; }
-}
-
-.fig-label {
+@media (max-width: 767px) { .home-hero-figure img { transform: scale(1.75); } }
+.home-hero-figure figcaption {
   position: absolute;
-  z-index: 1;
-  left: 0; right: 0; bottom: 34%;
+  right: var(--gutter);
+  bottom: 6%;
   font-size: 0.8125rem;
+  color: var(--c-text-subtle);
+}
+.home-hero-bottom { display: grid; gap: 28px; }
+@media (min-width: 1024px) {
+  .home-hero-bottom { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
+.home-hero .lede { max-width: 52ch; }
+
+/* ---------- Home: project index, keyed by each project's real name. On desktop the
+   hovered or focused row's picture shows in the frame beside the list ---------- */
+.pi-grid { display: grid; gap: 40px; }
+@media (min-width: 1024px) {
+  .pi-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 88px); align-items: start; }
+}
+.pi-list { border-top: 1px solid var(--c-border); }
+.pi-row { border-bottom: 1px solid var(--c-border); }
+.pi-row > a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  padding-block: clamp(20px, 2.4vw, 30px);
+  text-decoration: none;
+  transition: padding-left var(--dur-3) var(--ease-out);
+}
+.pi-row > a::before {
+  content: "";
+  position: absolute;
+  left: 0; top: -1px; bottom: -1px;
+  width: 3px;
+  background: var(--c-vu-blue);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.pi-row > a:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 4px; }
+.pi-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 1.6rem + 4.4vw, 6rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--c-text);
+  transition: color var(--dur-2) ease-out;
+}
+.pi-body { grid-column: 1 / -1; display: grid; gap: 4px; max-width: 60ch; }
+.pi-title { font-size: 1.125rem; font-weight: 700; color: var(--c-text); }
+.pi-text { font-size: var(--fs-small); line-height: 1.55; color: var(--c-text-muted); }
+.pi-meta {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  padding-top: 4px;
+  font-size: 0.875rem;
+  color: var(--c-text-subtle);
   text-align: right;
-  color: #c3cfe4;
+}
+.pi-meta .tag { color: var(--c-accent); border-color: var(--c-accent); }
+
+@media (min-width: 1024px) {
+  .pi-row.is-active > a,
+  .pi-row > a:hover,
+  .pi-row > a:focus-visible { padding-left: 24px; }
+  .pi-row.is-active > a::before,
+  .pi-row > a:hover::before,
+  .pi-row > a:focus-visible::before { transform: scaleY(1); }
+  .pi-row.is-active .pi-name { color: var(--c-accent); }
 }
 
-/* Hero entrance (JS-enabled only; reduced motion collapses to final state) */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
+/* Renders sit in a Villanova blue spotlight. The panel never gets darker than the
+   renders' own navy backgrounds, so their edges blend in instead of showing a box */
+.pi-stage,
+.pi-media { background: #0b3263 radial-gradient(ellipse 60% 60% at 50% 50%, #1b6fd1, #0a3a8f 40%, #0b3263 72%); }
+.pi-stage img.fit,
+.pi-media img.fit { object-fit: contain; mix-blend-mode: lighten; }
+
+.pi-frame { display: none; }
+@media (min-width: 1024px) {
+  .pi-frame { display: block; position: sticky; top: calc(var(--header-h) + 40px); }
 }
-@keyframes settle {
-  from { opacity: 0; transform: scale(1.06); }
-  to { opacity: 1; transform: none; }
+.pi-stage { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+.pi-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity var(--dur-3) ease-out, transform var(--dur-4) var(--ease-out);
 }
-.js .hero-content > * { animation: rise var(--dur-4) var(--ease-out) both; }
-.js .hero-content > :nth-child(2) { animation-delay: 60ms; }
-.js .hero-content > :nth-child(3) { animation-delay: 120ms; }
-.js .hero-content > :nth-child(4) { animation-delay: 180ms; }
-.js .hero-figure img { animation: settle 1400ms var(--ease-out) 150ms both; }
+.pi-stage img.is-on { opacity: 1; transform: none; }
+.pi-cap { margin-top: 14px; min-height: 1.6em; font-size: 0.875rem; color: var(--c-text-subtle); }
+
+/* Phones and tablets: each row carries its own picture */
+.pi-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.pi-media img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) { .pi-media { display: none; } }
+@media (max-width: 1023px) {
+  .pi-row > a { padding-top: 24px; }
+  .pi-media { grid-column: 1 / -1; grid-row: 1; margin-bottom: 4px; }
+  .pi-name, .pi-meta { grid-row: 2; }
+}
+@media (max-width: 639px) {
+  .pi-row > a { grid-template-columns: minmax(0, 1fr); }
+  .pi-meta { grid-row: 3; grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-top: 2px; text-align: left; }
+  .pi-body { grid-row: 4; }
+}
+
+/* The aluminum page starts with full section spacing under the dark project list */
+.dark-plate + .section { padding-top: var(--section-y); }
+
+/* ---------- Contact plate: dark at the left, a soft Villanova blue glow from the top right ---------- */
+#contact.section--navy {
+  position: relative;
+  isolation: isolate;
+  background-color: #001a4d;
+  background-image: linear-gradient(150deg, #000a1f 0%, #001a4d 55%, #00205b 100%);
+}
+#contact.section--navy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 90% at 92% 0%, rgba(19, 181, 234, 0.28), rgba(19, 120, 220, 0.14) 40%, transparent 70%);
+}
+
+/* ---------- Footer laid out like a drawing's title block ---------- */
+.title-block { padding-block: clamp(32px, 4vw, 56px) 20px; }
+.tb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--c-border-strong);
+  border-left: 1px solid var(--c-border-strong);
+}
+@media (min-width: 900px) {
+  .tb-grid { grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr)); }
+}
+.tb-cell {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  border-right: 1px solid var(--c-border-strong);
+  border-bottom: 1px solid var(--c-border-strong);
+}
+.tb-k { font-size: 0.75rem; color: var(--c-text-subtle); }
+.tb-v { font-size: 0.9375rem; font-weight: 600; color: var(--c-text); overflow-wrap: anywhere; }
+.tb-name { grid-column: 1 / -1; }
+@media (min-width: 900px) { .tb-name { grid-column: 1; grid-row: span 2; } }
+.tb-name .tb-v {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.tb-sub { margin-top: 6px; font-size: 0.875rem; color: var(--c-text-muted); }
+.tb-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding-block: 0; }
+@media (min-width: 900px) { .tb-links { grid-column: 2 / -1; } }
+.title-block .footer-inner { margin-top: 14px; }
+
+/* ---------- Primary button: Villanova blue shading to a deeper blue ---------- */
+.btn-primary { background: linear-gradient(105deg, var(--c-accent), color-mix(in srgb, var(--c-accent) 72%, #1a4fd0)); }
+.dark-plate .btn-primary { background: linear-gradient(105deg, #13b5ea, #2b8fe3); }
+.btn-primary:hover,
+.dark-plate .btn-primary:hover { background: var(--c-accent-hover); }
+
+/* Page-to-page changes cross-fade where the browser supports it (Safari 18.2+, Chrome and Edge 126+) */
+@view-transition { navigation: auto; }
 
 /* ---------- Home: about ---------- */
 .about-grid { display: grid; gap: 40px; }
@@ -818,22 +1051,7 @@ strong { font-weight: 700; color: var(--c-text); }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1200px) {
-  .card-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
 .card-grid--toc .card-media { aspect-ratio: 16 / 9; }
-
-/* Home project cards: taller frames so the whole VU17 photo shows, and the navy renders
-   sit uncropped on navy, with their top and bottom edges faded into it */
-.card-grid--4 .card-media { aspect-ratio: 9 / 8; }
-.card-media.card-media--render { display: flex; align-items: center; background: #041d4f; } /* the renders' edge navy */
-.card-media.card-media--render img {
-  height: auto;
-  aspect-ratio: 16 / 10;
-  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
-  mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
-}
 
 @media (min-width: 1024px) {
   .card-grid--toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -852,17 +1070,6 @@ strong { font-weight: 700; color: var(--c-text); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.card-chip {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  background: var(--c-bg);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--c-text);
 }
 
 .card-meta { margin-top: 16px; font-size: 0.875rem; font-weight: 500; color: var(--c-text-subtle); }
@@ -1630,7 +1837,9 @@ html:has(.lightbox[open]) { overflow: hidden; } /* keep the page from scrolling 
 
 /* A lighten blend prints blank on white paper, and the menu button prints as an empty box */
 @media print {
-  .hero-figure img,
+  .home-hero-figure img,
+  .pi-stage img.fit,
+  .pi-media img.fit,
   .render-figure img,
   .card-media--black img { mix-blend-mode: normal; }
   .menu-toggle { display: none; }

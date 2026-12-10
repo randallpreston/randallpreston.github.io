@@ -15,6 +15,10 @@
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileMenu.hidden = !open;
     document.body.classList.toggle('menu-open', open);
+    // Start the menu under the header wherever it sits (the home page's update strip
+    // pushes the header down until the page scrolls)
+    const header = menuToggle.closest('.site-header');
+    mobileMenu.style.top = open && header ? `${Math.round(header.getBoundingClientRect().bottom)}px` : '';
   };
 
   menuToggle?.addEventListener('click', () => {
@@ -194,6 +198,30 @@
     window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth }));
     update();
   });
+
+  /* ---------- Home: the header over the dark hero turns solid once the page scrolls ---------- */
+  const darkHeader = document.querySelector('.site-header.dark-plate');
+  if (darkHeader) {
+    const onScroll = () => darkHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Home: project index. The hovered or focused row's picture shows in the frame ---------- */
+  const piRows = [...document.querySelectorAll('.pi-row')];
+  const piImgs = [...document.querySelectorAll('.pi-stage img')];
+  const piCap = document.querySelector('.pi-cap');
+  if (piRows.length && piImgs.length === piRows.length) {
+    const show = (i) => {
+      piRows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      piImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+      if (piCap) piCap.textContent = piImgs[i].dataset.cap || '';
+    };
+    piRows.forEach((row, i) => {
+      row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+      row.addEventListener('focusin', () => show(i));
+    });
+  }
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => {
