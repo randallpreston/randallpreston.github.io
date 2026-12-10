@@ -666,6 +666,19 @@ body.menu-open .site-header.dark-plate,
   padding-top: calc(var(--header-h) + clamp(24px, 3.5vw, 56px));
   padding-bottom: clamp(40px, 5vw, 72px);
 }
+/* Same treatment as the contact section: dark at the top, a soft Villanova blue glow from
+   the top right, ending on the project list's navy so the two sections meet without a seam */
+.home-hero.dark-plate {
+  background-color: #001030;
+  background-image:
+    radial-gradient(900px 640px at 96% 0%, rgba(19, 181, 234, 0.26), rgba(19, 120, 220, 0.12) 45%, transparent 75%),
+    linear-gradient(180deg, #000a1f 0%, #001030 100%);
+}
+/* The project list deepens to Villanova navy before the aluminum page starts */
+#projects.dark-plate {
+  background-color: #001030;
+  background-image: linear-gradient(180deg, #001030 0%, #001a4d 70%, #00205b 100%);
+}
 .home-hero-top { display: grid; gap: 28px; }
 @media (min-width: 1024px) {
   .home-hero-top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
@@ -790,14 +803,23 @@ body.menu-open .site-header.dark-plate,
 /* Renders sit in a Villanova blue spotlight. The panel never gets darker than the
    renders' own navy backgrounds, so their edges blend in instead of showing a box */
 .pi-stage,
-.pi-media { background: #0b3263 radial-gradient(ellipse 60% 60% at 50% 50%, #1b6fd1, #0a3a8f 40%, #0b3263 72%); }
+.pi-media,
+.pi-panel { background: #0b3263 radial-gradient(ellipse 60% 60% at 50% 50%, #1b6fd1, #0a3a8f 40%, #0b3263 72%); }
 .pi-stage img.fit,
-.pi-media img.fit { object-fit: contain; mix-blend-mode: lighten; }
+.pi-media img.fit,
+.pi-panel img.fit { object-fit: contain; mix-blend-mode: lighten; }
 
-.pi-frame { display: none; }
+/* Desktop side column: the picture that follows the list, then a fixed render under it.
+   It stays in view while the list scrolls when the window is tall enough to hold both */
+.pi-side { display: none; }
 @media (min-width: 1024px) {
-  .pi-frame { display: block; position: sticky; top: calc(var(--header-h) + 40px); }
+  .pi-side { display: grid; gap: 28px; }
 }
+@media (min-width: 1024px) and (min-height: 880px) {
+  .pi-side { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+.pi-panel { position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
+.pi-panel img { display: block; width: 100%; height: 100%; }
 .pi-stage { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
 .pi-stage img {
   position: absolute;
@@ -1840,6 +1862,7 @@ html:has(.lightbox[open]) { overflow: hidden; } /* keep the page from scrolling 
   .home-hero-figure img,
   .pi-stage img.fit,
   .pi-media img.fit,
+  .pi-panel img.fit,
   .render-figure img,
   .card-media--black img { mix-blend-mode: normal; }
   .menu-toggle { display: none; }
