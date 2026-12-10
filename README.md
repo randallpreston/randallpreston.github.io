@@ -3,7 +3,7 @@
 Static site (HTML + CSS + a little JavaScript). No build step, no frameworks. It is hosted free on GitHub Pages.
 
 ```
-index.html              Home: hero, about, projects, skills, résumé, contact
+index.html              Home: latest-update strip, navy hero and project index, then about, skills, résumé, contact
 about.html              More About Me: social-style feed of photos and posts (linked from the About section)
 projects/
   vu17.html             VU17 Design & Manufacturing (aero + drivetrain)
@@ -51,6 +51,16 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
 ## Common edits
 
 - **Text:** edit the HTML directly. The header and footer are repeated on every page, so update all ten pages (index, about, the four project pages, the three updates pages and the VU18 gallery) when you change a nav link.
+  The VU18 gallery's copy must also change in CHAD's gallery script, or the next rebuild brings the old header and footer back.
+- **Latest-update strip (home page only):** the blue bar above the header in `index.html` names the newest post on an
+  updates page. When a new post goes up, change its date, its text and its link to that updates page.
+- **Home page project index:** each project is a `.pi-row` in the navy Projects section, with a matching picture in
+  `.pi-stage` (same order). On desktop, hovering or focusing a row swaps the picture and its caption (`data-cap`);
+  under 1024 px each row shows its own `.pi-media` picture instead. Add a row and a picture together.
+- **Footer title block:** the footer is laid out like a drawing's title block. Each page's Sheet cell gives its name and
+  number (Home 1, VU17 2, VU18 3, VU18 Design Gallery 4, VU18 updates 5, BeetleBot 6, BeetleBot updates 7, ME³ Lab 8,
+  ME³ Lab updates 9, More About Me 10, "of 10"). Bump the Revision date on all ten pages when you publish a set of changes,
+  and renumber the sheets if a page is added.
 - **Colors / fonts:** the `:root` block at the top of `assets/css/styles.css`. The palette is Villanova navy
   (`#00205b`) and Villanova blue (`#13b5ea`) on a light aluminum gray; the typefaces are Big Shoulders (headings)
   and Libre Franklin (text), loaded from Google Fonts in each page's `<head>`. `404.html` has its own copy of these

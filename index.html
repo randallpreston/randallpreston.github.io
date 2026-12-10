@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Randall Preston | Mechanical Engineering Portfolio</title>
   <meta name="description" content="Randall Preston is a mechanical engineering student at Villanova University and Lead Drivetrain Design Engineer for NovaRacing FSAE, seeking a Summer 2027 placement in an engineering role.">
-  <meta name="theme-color" content="#e8ebee">
+  <meta name="theme-color" content="#13b5ea">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://randallpreston.github.io/">
@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261210">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=20261208" defer></script>
+  <script src="assets/js/main.js?v=20261210" defer></script>
 
   <script type="application/ld+json">
   {
@@ -41,19 +41,13 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <nav class="utility-nav" aria-label="Quick links">
-        <ul>
-          <li><a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
-          <li><a href="mailto:rprest01@villanova.edu">Email</a></li>
-          <li><a href="assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
-        </ul>
-      </nav>
+  <aside class="update-strip" aria-label="Latest update">
+    <div class="container">
+      <a href="projects/vu18-updates.html"><span class="us-date">Latest update, Dec 7, 2026</span><span class="us-text">Current VU18 differential mount picks</span></a>
     </div>
-  </div>
+  </aside>
 
-  <header class="site-header">
+  <header class="site-header dark-plate">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Randall Preston, home">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -66,7 +60,6 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#about">About</a></li>
           <li class="has-dropdown" data-dropdown>
             <a href="#projects">Projects</a>
             <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="projects-menu">
@@ -80,11 +73,14 @@
               <li><a href="projects/me3-lab.html"><span class="dd-title">ME³ Lab Research</span><span class="dd-meta">Hydrogen permeation</span></a></li>
             </ul>
           </li>
+          <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#resume">Résumé</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-cta"><a class="btn btn-secondary" href="assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a></div>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span class="menu-icon" aria-hidden="true"></span>
@@ -94,7 +90,6 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile">
         <ul>
-          <li><a href="#about">About</a></li>
           <li>
             <a href="#projects">Projects</a>
             <ul class="mobile-sub">
@@ -104,6 +99,7 @@
               <li><a href="projects/me3-lab.html">ME³ Lab Research</a></li>
             </ul>
           </li>
+          <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#resume">Résumé</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -118,25 +114,96 @@
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
+    <!-- ===== Hero: name and readout, the VU17 drivetrain edge to edge, then the intro ===== -->
+    <section class="home-hero dark-plate sheet-lines" aria-labelledby="hero-title">
+      <div class="container home-hero-top">
         <h1 id="hero-title" class="display">Randall<br>Preston</h1>
-        <div class="hero-aside">
-        <p class="lede">Mechanical engineering student and Lead Drivetrain Design Engineer for NovaRacing, Villanova’s Formula SAE team. I design, build and test race car components, and I’m looking for a Summer 2027 placement in the aerospace, automotive or energy industries.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">View projects</a>
-          <a class="btn btn-secondary" href="assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a>
-        </div>
-        </div>
+        <dl class="readout">
+          <div><dt>Studying</dt><dd>Mechanical Engineering, Villanova University</dd></div>
+          <div><dt>Role</dt><dd>Lead Drivetrain Design Engineer, NovaRacing FSAE</dd></div>
+          <div><dt>Research</dt><dd>Hydrogen permeation, Villanova’s ME³ Lab</dd></div>
+          <div><dt>Looking for</dt><dd>A Summer 2027 placement</dd></div>
+        </dl>
       </div>
-      <figure class="hero-figure">
+      <figure class="home-hero-figure">
         <img src="assets/img/drivetrain-render-1600.jpg"
              srcset="assets/img/drivetrain-render-960.jpg 960w, assets/img/drivetrain-render-1600.jpg 1600w, assets/img/drivetrain-render-2400.jpg 2400w"
              sizes="100vw" width="1600" height="900" fetchpriority="high"
              alt="Exploded render of the VU17 drivetrain: half-shafts, sprocket and differential assembly">
-        <figcaption class="container fig-label">VU17 drivetrain, exploded view</figcaption>
+        <figcaption>VU17 drivetrain, exploded view</figcaption>
       </figure>
+      <div class="container home-hero-bottom">
+        <p class="lede">Mechanical engineering student and Lead Drivetrain Design Engineer for NovaRacing, Villanova’s Formula SAE team. I design, build and test race car components, and in Villanova’s ME³ Lab our team is building an electrochemical test setup and using additive manufacturing to study hydrogen permeation in structural metals. I’m looking for a Summer 2027 placement in the aerospace, automotive or energy industries.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-secondary" href="assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects: an index keyed by each project's name ===== -->
+    <section id="projects" class="section dark-plate" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="projects-title" class="section-title">Projects</h2>
+          </div>
+          <p class="section-intro">Race car design and manufacturing, a course design competition and lab research. Each project has its own write-up.</p>
+        </div>
+        <div class="pi-grid">
+          <ul class="pi-list">
+          <li class="pi-row is-active">
+            <a href="projects/vu17.html">
+              <span class="pi-media"><img src="assets/img/vu17-car-640.jpg" width="1191" height="1059" style="object-position: 50% 58%;" loading="lazy" decoding="async" alt=""></span>
+              <span class="pi-name">VU17</span>
+              <span class="pi-meta"><span>NovaRacing FSAE, 2026</span></span>
+              <span class="pi-body"><span class="pi-title">Design &amp; Manufacturing</span><span class="pi-text">Drivetrain design, manufacturing and assembly on last season’s car, plus helping manufacture 30+ carbon-fiber aero components.</span></span>
+            </a>
+          </li>
+          <li class="pi-row">
+            <a href="projects/vu18.html">
+              <span class="pi-media"><img src="assets/img/vu18-sprocket-center-pick-800.jpg" class="fit" width="1600" height="1000" style="object-position: 50% 50%;" loading="lazy" decoding="async" alt=""></span>
+              <span class="pi-name">VU18</span>
+              <span class="pi-meta"><span>NovaRacing FSAE, 2026–27</span><span class="tag">In design</span></span>
+              <span class="pi-body"><span class="pi-title">Drivetrain Design</span><span class="pi-text">Leading this year’s drivetrain design: composite half-shafts for a projected 39% mass reduction and topology-optimized differential mounts machined by a team sponsor.</span></span>
+            </a>
+          </li>
+          <li class="pi-row">
+            <a href="projects/beetlebot.html">
+              <span class="pi-media"><img src="assets/img/beetlebot-exploded-640.jpg" class="fit" width="1280" height="1280" style="object-position: 50% 50%;" loading="lazy" decoding="async" alt=""></span>
+              <span class="pi-name">BeetleBot</span>
+              <span class="pi-meta"><span>Engineering course, Fall 2026</span></span>
+              <span class="pi-body"><span class="pi-title">Terry, a 3 lb combat robot</span><span class="pi-text">Our team’s robot for the ME&nbsp;2505 design competition: a flexible TPU shell over a rigid PETG chassis, a spinning blade, and titanium and composite armor.</span></span>
+            </a>
+          </li>
+          <li class="pi-row">
+            <a href="projects/me3-lab.html">
+              <span class="pi-media"><img src="assets/img/me3-cell.svg" class="fit" width="1600" height="1000" style="object-position: 50% 50%;" loading="lazy" decoding="async" alt=""></span>
+              <span class="pi-name">ME³ Lab</span>
+              <span class="pi-meta"><span>Undergraduate research, since 2026</span><span class="tag">Ongoing</span></span>
+              <span class="pi-body"><span class="pi-title">Hydrogen permeation research</span><span class="pi-text">Building a Devanathan–Stachurski dual-cell setup with Dr. Andrew Lee’s team to measure hydrogen permeation in structural metals.</span></span>
+            </a>
+          </li>
+          </ul>
+          <div class="pi-side">
+            <figure class="pi-frame" aria-hidden="true">
+              <div class="crosshairs"><div class="pi-stage">
+                <img src="assets/img/vu17-car-1191.jpg" class="is-on" width="1191" height="1059" style="object-position: 50% 58%;" data-cap="VU17, number 64, in the paddock" alt="NovaRacing’s VU17 car, number 64, in the paddock" decoding="async">
+                <img src="assets/img/vu18-sprocket-center-pick-1600.jpg" class="fit" width="1600" height="1000" style="object-position: 50% 50%;" data-cap="VU18 sprocket-side center mount, current pick" alt="3D render of a topology-optimized aluminum bearing mount for VU18’s differential" loading="lazy" decoding="async">
+                <img src="assets/img/beetlebot-exploded-1280.jpg" class="fit" width="1280" height="1280" style="object-position: 50% 50%;" data-cap="BeetleBot, exploded CAD" alt="Exploded CAD render of the BeetleBot chassis and lid" loading="lazy" decoding="async">
+                <img src="assets/img/me3-cell.svg" class="fit" width="1600" height="1000" style="object-position: 50% 50%;" data-cap="Dual-cell permeation setup, schematic" alt="Schematic of a two-cell hydrogen permeation setup" loading="lazy" decoding="async">
+              </div></div>
+              <figcaption class="pi-cap">VU17, number 64, in the paddock</figcaption>
+            </figure>
+            <figure class="pi-extra">
+              <div class="crosshairs"><div class="pi-panel">
+                <img src="assets/img/vu18-opt-ptd2003-800.jpg" srcset="assets/img/vu18-opt-ptd2003-800.jpg 800w, assets/img/vu18-opt-ptd2003-1600.jpg 1600w" sizes="(min-width: 1440px) 520px, 40vw" class="fit" width="1600" height="1000" alt="Smoothed topology optimization result for VU18’s sprocket-side engine mount: a long plate with organic arms out to a bolt eye at each end" loading="lazy" decoding="async">
+              </div></div>
+              <figcaption class="pi-cap">VU18 sprocket-side engine mount, optimizer shape (nTop, 260 g)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== About ===== -->
@@ -261,69 +328,6 @@
       <figcaption class="container">NovaRacing’s VU17 and VU16</figcaption>
     </figure>
 
-    <!-- ===== Projects ===== -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="projects-title" class="section-title">Projects</h2>
-          </div>
-          <p class="section-intro">Race car design and manufacturing, a course design competition and lab research. Each project has its own write-up.</p>
-        </div>
-
-        <div class="card-grid card-grid--4">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/img/vu17-car-640.jpg"
-                   srcset="assets/img/vu17-car-640.jpg 640w, assets/img/vu17-car-1191.jpg 1191w"
-                   sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw"
-                   width="640" height="569" loading="lazy" decoding="async" style="object-position: 50% 58%;"
-                   alt="NovaRacing’s VU17 car, number 64, in the paddock">
-            </div>
-            <p class="card-meta">NovaRacing FSAE, 2026</p>
-            <h3 class="card-title"><a href="projects/vu17.html">VU17 Design &amp; Manufacturing</a></h3>
-            <p class="card-text">Drivetrain design, manufacturing and assembly on last season’s car, plus helping manufacture 30+ carbon-fiber aero components.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-media card-media--render">
-              <img src="assets/img/vu18-sprocket-center-pick-800.jpg"
-                   srcset="assets/img/vu18-sprocket-center-pick-800.jpg 800w, assets/img/vu18-sprocket-center-pick-1600.jpg 1600w"
-                   sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async"
-                   alt="3D render of a topology-optimized aluminum bearing mount for VU18's differential">
-              <span class="card-chip">In design</span>
-            </div>
-            <p class="card-meta">NovaRacing FSAE, 2026–27</p>
-            <h3 class="card-title"><a href="projects/vu18.html">VU18 Drivetrain Design</a></h3>
-            <p class="card-text">Leading this year’s drivetrain design: composite half-shafts for a projected 39% mass reduction and topology-optimized differential mounts machined by a team sponsor.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/img/beetlebot-cover-800.jpg"
-                   srcset="assets/img/beetlebot-cover-800.jpg 800w, assets/img/beetlebot-cover-1600.jpg 1600w"
-                   sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw" width="800" height="600" loading="lazy" decoding="async"
-                   alt="The finished BeetleBot combat robot: a titanium wedge with a blade slot and a yellow Kevlar lid">
-            </div>
-            <p class="card-meta">Engineering course, Fall 2026</p>
-            <h3 class="card-title"><a href="projects/beetlebot.html">BeetleBot</a></h3>
-            <p class="card-text">Terry, our team’s 3 lb combat robot for the ME 2505 design competition: a flexible TPU shell over a rigid PETG chassis, a spinning blade, and titanium and composite armor.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-media card-media--render">
-              <img src="assets/img/me3-cell.svg" width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="Schematic of a two-cell hydrogen permeation setup">
-              <span class="card-chip">Ongoing</span>
-            </div>
-            <p class="card-meta">Undergraduate research, since 2026</p>
-            <h3 class="card-title"><a href="projects/me3-lab.html">ME³ Lab Research</a></h3>
-            <p class="card-text">Building a Devanathan–Stachurski dual-cell setup with Dr. Andrew Lee’s team to measure hydrogen permeation in structural metals.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== Skills ===== -->
     <section id="skills" class="section" aria-labelledby="skills-title">
       <div class="container">
@@ -423,14 +427,22 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span data-year>2026</span> Randall Preston</p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a href="mailto:rprest01@villanova.edu">Email</a>
-        <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  <footer class="site-footer title-block">
+    <div class="container">
+      <div class="tb-grid">
+        <div class="tb-cell tb-name"><span class="tb-k">Drawn by</span><span class="tb-v">Randall Preston</span><span class="tb-sub">Mechanical Engineering, Villanova University</span></div>
+        <div class="tb-cell"><span class="tb-k">Title</span><span class="tb-v">Engineering portfolio</span></div>
+        <div class="tb-cell"><span class="tb-k">Sheet</span><span class="tb-v">Home, 1 of 10</span></div>
+        <div class="tb-cell"><span class="tb-k">Revision</span><span class="tb-v">Dec 10, 2026</span></div>
+        <div class="tb-cell"><span class="tb-k">Team</span><span class="tb-v">NovaRacing FSAE</span></div>
+        <div class="tb-cell tb-links">
+          <a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="mailto:rprest01@villanova.edu">Email</a>
+          <a href="assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+        </div>
       </div>
+      <div class="footer-inner"><p>© <span data-year>2026</span> Randall Preston</p></div>
     </div>
   </footer>
 </body>

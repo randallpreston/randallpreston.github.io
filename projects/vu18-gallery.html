@@ -18,26 +18,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,400&display=swap">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261208">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261210">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="../assets/css/gallery.css?v=20261114">
-  <script src="../assets/js/main.js?v=20261208" defer></script>
+  <script src="../assets/js/main.js?v=20261210" defer></script>
   <script src="../assets/js/gallery.js?v=20261114" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <nav class="utility-nav" aria-label="Quick links">
-        <ul>
-          <li><a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
-          <li><a href="mailto:rprest01@villanova.edu">Email</a></li>
-          <li><a href="../assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -52,7 +40,6 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="../index.html#about">About</a></li>
           <li class="has-dropdown" data-dropdown>
             <a href="../index.html#projects" class="is-active">Projects</a>
             <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="projects-menu">
@@ -66,11 +53,14 @@
               <li><a href="me3-lab.html"><span class="dd-title">ME³ Lab Research</span><span class="dd-meta">Hydrogen permeation</span></a></li>
             </ul>
           </li>
+          <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#skills">Skills</a></li>
           <li><a href="../index.html#resume">Résumé</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-cta"><a class="btn btn-secondary" href="../assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg><span class="sr-only">(opens in a new tab)</span></a></div>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span class="menu-icon" aria-hidden="true"></span>
@@ -80,7 +70,6 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile">
         <ul>
-          <li><a href="../index.html#about">About</a></li>
           <li>
             <a href="../index.html#projects">Projects</a>
             <ul class="mobile-sub">
@@ -90,6 +79,7 @@
               <li><a href="me3-lab.html">ME³ Lab Research</a></li>
             </ul>
           </li>
+          <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#skills">Skills</a></li>
           <li><a href="../index.html#resume">Résumé</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
@@ -352,14 +342,22 @@
     </a>
   </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span data-year>2026</span> Randall Preston</p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a href="mailto:rprest01@villanova.edu">Email</a>
-        <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  <footer class="site-footer title-block">
+    <div class="container">
+      <div class="tb-grid">
+        <div class="tb-cell tb-name"><span class="tb-k">Drawn by</span><span class="tb-v">Randall Preston</span><span class="tb-sub">Mechanical Engineering, Villanova University</span></div>
+        <div class="tb-cell"><span class="tb-k">Title</span><span class="tb-v">Engineering portfolio</span></div>
+        <div class="tb-cell"><span class="tb-k">Sheet</span><span class="tb-v">VU18 Design Gallery, 4 of 10</span></div>
+        <div class="tb-cell"><span class="tb-k">Revision</span><span class="tb-v">Dec 10, 2026</span></div>
+        <div class="tb-cell"><span class="tb-k">Team</span><span class="tb-v">NovaRacing FSAE</span></div>
+        <div class="tb-cell tb-links">
+          <a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="mailto:rprest01@villanova.edu">Email</a>
+          <a href="../assets/Randall-Preston-Resume.pdf?v=20261208" target="_blank" rel="noopener">Résumé PDF<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+        </div>
       </div>
+      <div class="footer-inner"><p>© <span data-year>2026</span> Randall Preston</p></div>
     </div>
   </footer>
 </body>
