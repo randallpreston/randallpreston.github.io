@@ -54,9 +54,11 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
   The VU18 gallery's copy must also change in CHAD's gallery script, or the next rebuild brings the old header and footer back.
 - **Latest-update strip (home page only):** the blue bar above the header in `index.html` names the newest post on an
   updates page. When a new post goes up, change its date, its text and its link to that updates page.
-- **Home page project index:** each project is a `.pi-row` in the navy Projects section, with a matching picture in
-  `.pi-stage` (same order). On desktop, hovering or focusing a row swaps the picture and its caption (`data-cap`);
-  under 1024 px each row shows its own `.pi-media` picture instead. Add a row and a picture together.
+- **Home page project index:** each project is a `.pi-row` in the navy Projects section. Beside the list on desktop
+  are two picture frames (`.pi-frame`), each holding one picture per row in the same order; hovering or focusing a row
+  swaps both pictures and their captions (`data-cap`). Under 1024 px each row shows its own `.pi-media` picture
+  instead. Add a row and a picture in each frame together. Renders (class `fit`) blend into the panel's navy gradient,
+  so a render needs a background darker than `#0b3263`.
 - **Footer title block:** the footer is laid out like a drawing's title block. Each page's Sheet cell gives its name and
   number (Home 1, VU17 2, VU18 3, VU18 Design Gallery 4, VU18 updates 5, BeetleBot 6, BeetleBot updates 7, ME³ Lab 8,
   ME³ Lab updates 9, More About Me 10, "of 10"). Bump the Revision date on all ten pages when you publish a set of changes,

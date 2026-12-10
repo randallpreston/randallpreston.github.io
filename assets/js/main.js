@@ -208,14 +208,19 @@
   }
 
   /* ---------- Home: project index. The hovered or focused row's picture shows in the frame ---------- */
+  // Each picture frame beside the project list holds one picture per row, in row order,
+  // and swaps to the hovered or focused row's picture along with its caption
   const piRows = [...document.querySelectorAll('.pi-row')];
-  const piImgs = [...document.querySelectorAll('.pi-stage img')];
-  const piCap = document.querySelector('.pi-cap');
-  if (piRows.length && piImgs.length === piRows.length) {
+  const piFrames = [...document.querySelectorAll('.pi-frame')]
+    .map((f) => ({ imgs: [...f.querySelectorAll('.pi-stage img')], cap: f.querySelector('.pi-cap') }))
+    .filter((f) => f.imgs.length === piRows.length);
+  if (piRows.length && piFrames.length) {
     const show = (i) => {
       piRows.forEach((r, k) => r.classList.toggle('is-active', k === i));
-      piImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
-      if (piCap) piCap.textContent = piImgs[i].dataset.cap || '';
+      piFrames.forEach(({ imgs, cap }) => {
+        imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+        if (cap) cap.textContent = imgs[i].dataset.cap || '';
+      });
     };
     piRows.forEach((row, i) => {
       row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
