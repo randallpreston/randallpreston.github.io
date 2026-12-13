@@ -907,9 +907,6 @@ body.menu-open .site-header.dark-plate,
 .btn-primary:hover,
 .dark-plate .btn-primary:hover { background: var(--c-accent-hover); }
 
-/* Page-to-page changes cross-fade where the browser supports it (Safari 18.2+, Chrome and Edge 126+) */
-@view-transition { navigation: auto; }
-
 /* ---------- Home: about ---------- */
 .about-grid { display: grid; gap: 40px; }
 
@@ -1854,6 +1851,52 @@ html:has(.lightbox[open]) { overflow: hidden; } /* keep the page from scrolling 
 }
 .lightbox-close:hover { border-color: var(--c-accent); color: var(--c-accent); }
 
+/* ---------- Page transitions ----------
+   Moving between pages cross-fades where the browser supports it (Chrome and Edge 126+,
+   Safari 18.2+, Firefox 162+); other browsers just load the page. Each project's name and
+   picture on the home page carry the same view-transition-name as the name and hero picture
+   on its project page, so they glide into place, and back again on Back. A name may appear
+   only once on a page, or the browser skips the transition. */
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; } /* holds still instead of fading */
+
+.vt-vu17-name { view-transition-name: vu17-name; }
+.vt-vu17-media { view-transition-name: vu17-media; }
+.vt-vu18-name { view-transition-name: vu18-name; }
+.vt-vu18-media { view-transition-name: vu18-media; }
+.vt-beetlebot-name { view-transition-name: beetlebot-name; }
+.vt-beetlebot-media { view-transition-name: beetlebot-media; }
+.vt-me3-name { view-transition-name: me3-name; }
+.vt-me3-media { view-transition-name: me3-media; }
+
+/* In the home page's picture frames only the picture on show takes part (the hidden ones
+   would otherwise share the page with it); under 1024 px the frames are hidden and each
+   row's own picture is used instead */
+.pi-stage img:not(.is-on) { view-transition-name: none; }
+.pi-instant .pi-stage img { transition: none; } /* main.js: a click swaps the picture at once */
+
+/* Names hug their text so the glide stays tight around the letters */
+.pi-name { justify-self: start; }
+.vt-name { display: inline-block; }
+
+/* Matched pairs glide on the site's own motion curve; the page and header cross-fade quickly */
+::view-transition-group(*) {
+  animation-duration: var(--dur-3);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(root),
+::view-transition-group(site-header) { animation-duration: var(--dur-2); }
+
+/* Pictures fill their box as it changes shape instead of stretching */
+::view-transition-old(vu17-media), ::view-transition-new(vu17-media),
+::view-transition-old(vu18-media), ::view-transition-new(vu18-media),
+::view-transition-old(beetlebot-media), ::view-transition-new(beetlebot-media),
+::view-transition-old(me3-media), ::view-transition-new(me3-media) {
+  height: 100%;
+  object-fit: cover;
+}
+
 /* A lighten blend prints blank on white paper, and the menu button prints as an empty box */
 @media print {
   .home-hero-figure img,
@@ -1866,6 +1909,7 @@ html:has(.lightbox[open]) { overflow: hidden; } /* keep the page from scrolling 
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; } /* pages simply load, with no cross-fade or glide */
   html { scroll-behavior: auto; }
   *,
   *::before,
