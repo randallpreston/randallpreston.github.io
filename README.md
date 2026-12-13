@@ -59,6 +59,13 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
   swaps both pictures and their captions (`data-cap`). Under 1024 px each row shows its own `.pi-media` picture
   instead. Add a row and a picture in each frame together. Renders (class `fit`) blend into the panel's navy gradient,
   so a render needs a background darker than `#0b3263`.
+- **Page transitions:** moving between pages cross-fades in browsers that support cross-document view transitions
+  (Chrome and Edge 126+, Safari 18.2+, Firefox 162+), and the header holds still. On the home page each project's
+  name and picture carry `vt-<project>-name` and `vt-<project>-media` classes, and the same classes sit on the name
+  in that project page's title (a `<span class="vt-name …">`) and on its hero `.media-frame`, so they glide between
+  the two pages. For a new project, add a matching pair of classes and rules (see "Page transitions" in
+  `styles.css`). Each name may appear only once on a page, or the browser skips the transition. People who turn on
+  reduced motion in their system settings get plain page loads.
 - **Footer title block:** the footer is laid out like a drawing's title block. Each page's Sheet cell gives its name and
   number (Home 1, VU17 2, VU18 3, VU18 Design Gallery 4, VU18 updates 5, BeetleBot 6, BeetleBot updates 7, ME³ Lab 8,
   ME³ Lab updates 9, More About Me 10, "of 10"). Bump the Revision date on all ten pages when you publish a set of changes,

@@ -32,6 +32,10 @@
     a:hover { background: #00205b; }
     a:focus-visible { outline: 2px solid #00205b; outline-offset: 3px; }
     ::selection { background: #0066a6; color: #fff; }
+    /* Same quick page cross-fade as the rest of the site (styles.css, "Page transitions") */
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: 250ms; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   </style>
 </head>
 <body>
