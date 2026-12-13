@@ -225,6 +225,16 @@
     piRows.forEach((row, i) => {
       row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
       row.addEventListener('focusin', () => show(i));
+      // The picture on show glides into the project page (see "Page transitions" in
+      // styles.css), so a click puts the clicked row's picture up at once: a tap on a tablet
+      // never hovers, and a quick click can land mid-fade
+      row.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        root.classList.add('pi-instant');
+        show(i);
+        void root.offsetWidth; // apply the swap before the fade comes back
+        root.classList.remove('pi-instant');
+      });
     });
   }
 
