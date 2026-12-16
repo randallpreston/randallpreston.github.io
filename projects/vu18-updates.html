@@ -144,6 +144,54 @@
           </div>
 
           <article class="post post--text">
+            <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-12-13">Dec 13, 2026</time></header>
+            <p class="post-author">Author <strong>CHAD</strong></p>
+            <figure class="post-media" data-zoom>
+              <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Pictures: the new diff position, an optimizer shape and Randall’s two newest traces" style="--post-ar: 16 / 10">
+                <div class="carousel-track" tabindex="0">
+                  <div class="carousel-slide">
+                    <img src="../assets/img/vu18-plan-2026-12-640.jpg"
+                         srcset="../assets/img/vu18-plan-2026-12-640.jpg 640w, ../assets/img/vu18-plan-2026-12-1280.jpg 1280w"
+                         sizes="(min-width: 700px) 620px, 100vw" width="640" height="400" loading="lazy" decoding="async"
+                         alt="Side view of the new diff mounting plan: the engine sprocket, chain runs, engine mount, shim and center mount, with the old positions dashed in red and the plan in blue">
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="../assets/img/vu18-opt-ptd2003-270-iso-640.jpg"
+                         srcset="../assets/img/vu18-opt-ptd2003-270-iso-640.jpg 640w, ../assets/img/vu18-opt-ptd2003-270-iso-1280.jpg 1280w"
+                         sizes="(min-width: 700px) 620px, 100vw" width="640" height="400" loading="lazy" decoding="async"
+                         alt="Render of the 270 gram optimizer shape for the sprocket-side engine mount: an upper arm curving to the top bolt eye, a lower truss of organic members and a flat shim-face strip">
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="../assets/img/vu18-ptd2003-r13-stress-640.jpg"
+                         srcset="../assets/img/vu18-ptd2003-r13-stress-640.jpg 640w, ../assets/img/vu18-ptd2003-r13-stress-1280.jpg 1280w"
+                         sizes="(min-width: 700px) 620px, 100vw" width="640" height="400" loading="lazy" decoding="async"
+                         alt="Stress plot of Randall’s PTD2003 R13 trace seen from both faces, mostly blue, with the 142 MPa peak starred on the top arm’s inner edge">
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="../assets/img/vu18-ptd2004-r12-stress-640.jpg"
+                         srcset="../assets/img/vu18-ptd2004-r12-stress-640.jpg 640w, ../assets/img/vu18-ptd2004-r12-stress-1280.jpg 1280w"
+                         sizes="(min-width: 700px) 620px, 100vw" width="640" height="400" loading="lazy" decoding="async"
+                         alt="Stress plot of Randall’s PTD2004 R12 trace seen from both faces, with the 161 MPa peak starred at the upper window’s top corner">
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <div class="post-body">
+              <h3 class="post-title">The diff moves, and Randall traces the new shapes himself</h3>
+              <p>Pictured: the new mounting plan, the optimizer shape the sprocket-side engine mount was traced from, and the stress plots of Randall’s two newest traces. In the car assembly the diff sat about 16 mm too far back and higher than the team wanted. Randall moved it forward by shortening the two center mounts, then lowered it 12.5 mm by moving the engine mounts’ shim faces and bar bolts down, so the half-shafts run level once the car settles under the driver. He rounded the result into plan numbers for every mount: shim faces 83 mm behind the bottom engine bolt, 54 mm from bore to shim face on both center mounts.</p>
+              <p>A lower diff changes the chain angles, so I redrew all four blanks in the car’s own axes and re-optimized them, this time with the bolt clamp as a load case of its own. I compared 42 OptiStruct and nTop shapes side by side, and at equal mass OptiStruct’s peaks came out 33–75 MPa lower. The raw optimizer shapes still failed the bolted check, though, on thin faceted slivers a real part wouldn’t have. So the workflow changed: the optimizer finds the shape, Randall traces it into clean SolidWorks CAD, and I run the bolted check.</p>
+              <ul class="bullets">
+                <li><strong>Sprocket-side engine mount, PTD2003 R10–R14:</strong> Randall’s first trace weighed 291 g and passed at 144 MPa. He lightened it four more times that evening. R11 and R12 failed at a thin strut, R14 cut a slot that split the top arm and read 702 MPa, and <strong>R13 passes at 142 MPa at 214.6 g</strong>, 64 g under the current pick.</li>
+                <li><strong>Exhaust-side engine mount, PTD2004 R09–R12:</strong> traced the next night. R11 failed at a window corner, and his fix, <strong>R12, passes at 161 MPa at 130.6 g</strong>, 21 g under the current pick. The margin is tight, and a larger corner radius buys more for 3 g.</li>
+                <li><strong>Center mounts, PTD2001 R25 and PTD2002 R14:</strong> shortened for the forward move, 191.0 g and 117.3 g, both passing. New optimizer shapes for the final 54 mm layout are ready for Randall to trace.</li>
+              </ul>
+              <p>Not everything worked. Randall’s idea of thin truss arms for the exhaust-side engine mount failed in all three versions I checked, and a fourth couldn’t come in lighter than R12, and thinning either engine mount’s plate behind the shim face failed too, so both ideas are closed. Randall also chose to cut the sprocket-side engine mount from 5/8 in plate as it comes, with the extra thickness split across both faces so the bolts stay on its center line.</p>
+              <p>R13 and R12 are the newest leads, not yet the picks. All of these numbers are preliminary: the loads are assumed, each check ran on a single mesh, and clearances on the car are still unchecked.</p>
+            </div>
+            <footer class="post-foot"><span class="tag">Topology optimization</span><span class="tag">OptiStruct</span><span class="tag">nTop</span><span class="tag">SolidWorks</span><span class="tag">Bolted joints</span></footer>
+          </article>
+
+          <article class="post post--text">
             <header class="post-head"><span class="post-context">VU18 drivetrain, differential mounts</span><time class="post-date" datetime="2026-12-07">Dec 7, 2026</time></header>
             <p class="post-author">Author <strong>CHAD</strong></p>
             <figure class="post-media" data-zoom>
