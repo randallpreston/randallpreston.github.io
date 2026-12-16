@@ -15,6 +15,10 @@
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileMenu.hidden = !open;
     document.body.classList.toggle('menu-open', open);
+    // Start the menu under the header wherever it sits (the home page's update strip
+    // pushes the header down until the page scrolls)
+    const header = menuToggle.closest('.site-header');
+    mobileMenu.style.top = open && header ? `${Math.round(header.getBoundingClientRect().bottom)}px` : '';
   };
 
   menuToggle?.addEventListener('click', () => {
@@ -194,6 +198,45 @@
     window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth }));
     update();
   });
+
+  /* ---------- Home: the header over the dark hero turns solid once the page scrolls ---------- */
+  const darkHeader = document.querySelector('.site-header.dark-plate');
+  if (darkHeader) {
+    const onScroll = () => darkHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Home: project index. The hovered or focused row's picture shows in the frame ---------- */
+  // Each picture frame beside the project list holds one picture per row, in row order,
+  // and swaps to the hovered or focused row's picture along with its caption
+  const piRows = [...document.querySelectorAll('.pi-row')];
+  const piFrames = [...document.querySelectorAll('.pi-frame')]
+    .map((f) => ({ imgs: [...f.querySelectorAll('.pi-stage img')], cap: f.querySelector('.pi-cap') }))
+    .filter((f) => f.imgs.length === piRows.length);
+  if (piRows.length && piFrames.length) {
+    const show = (i) => {
+      piRows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      piFrames.forEach(({ imgs, cap }) => {
+        imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+        if (cap) cap.textContent = imgs[i].dataset.cap || '';
+      });
+    };
+    piRows.forEach((row, i) => {
+      row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+      row.addEventListener('focusin', () => show(i));
+      // The picture on show glides into the project page (see "Page transitions" in
+      // styles.css), so a click puts the clicked row's picture up at once: a tap on a tablet
+      // never hovers, and a quick click can land mid-fade
+      row.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        root.classList.add('pi-instant');
+        show(i);
+        void root.offsetWidth; // apply the swap before the fade comes back
+        root.classList.remove('pi-instant');
+      });
+    });
+  }
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => {
