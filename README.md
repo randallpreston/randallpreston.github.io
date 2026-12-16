@@ -3,7 +3,7 @@
 Static site (HTML + CSS + a little JavaScript). No build step, no frameworks. It is hosted free on GitHub Pages.
 
 ```
-index.html              Home: latest-update strip, navy hero and project index, then about, skills, résumé, contact
+index.html              Home: latest-update strip, navy hero and project index, then about, skills, resume, contact
 about.html              More About Me: social-style feed of photos and posts (linked from the About section)
 projects/
   vu17.html             VU17 Design & Manufacturing (aero + drivetrain)
@@ -77,8 +77,8 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
 - **After changing the CSS or JavaScript:** bump the `?v=` date on the `styles.css` and `main.js` links in all ten
   pages (for example `styles.css?v=20261023` to `?v=20261105`). Browsers and GitHub Pages cache those files for a
   while, and a new `?v=` makes them fetch the new version right away.
-- **Résumé:** replace `assets/Randall-Preston-Resume.pdf` with a file of the same name, then bump the `?v=` date on
-  every link to it (all ten pages). Browsers cache the PDF, so without a new `?v=` they keep showing the old résumé.
+- **Resume:** replace `assets/Randall-Preston-Resume.pdf` with a file of the same name, then bump the `?v=` date on
+  every link to it (all ten pages). Browsers cache the PDF, so without a new `?v=` they keep showing the old resume.
 - **Header monogram:** the RP sprocket is an inline `<svg class="brand-mark">` in the header of all ten pages (letters
   are Big Shoulders outlines, colors come from the `.brand-mark` rules in `styles.css`). `assets/img/favicon.svg` is
   the same drawing with fixed colors. Change all ten pages and the favicon together.
