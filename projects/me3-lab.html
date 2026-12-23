@@ -19,8 +19,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,400&display=swap">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../assets/css/cell3d.css?v=20261222">
   <script>document.documentElement.classList.add('js');</script>
   <script src="../assets/js/main.js?v=20261213" defer></script>
+  <script src="../assets/js/cell3d.js?v=20261222" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -290,6 +292,57 @@
       </div>
     </section>
 
+    <!-- ===== 3D model ===== -->
+    <!-- Part names and descriptions are the .cell3d-parts list below; assets/js/cell3d.js shows them on hover -->
+    <section class="section" aria-labelledby="model-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="model-title" class="section-title">Explore the dual cell in 3D</h2>
+          </div>
+          <p class="section-intro">This is a model of the glass cell we use in the lab. Point at a part to see what it does, or take the cell apart to see how it fits together.</p>
+        </div>
+
+        <figure class="diagram cell3d" data-cell3d data-model="../assets/models/ds-cell.glb?v=20261222">
+          <div class="cell3d-body">
+            <div class="cell3d-main">
+              <div class="cell3d-stage">
+                <img src="../assets/img/me3-dual-cell-3d.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                     alt="3D model of the dual cell: two clear glass jars with blue caps, joined by a side arm that a white clamp holds shut around a thin metal specimen">
+                <div class="cell3d-tip" hidden></div>
+              </div>
+              <div class="cell3d-tools" role="group" aria-label="Model controls">
+                <button type="button" data-tool="apart" aria-pressed="false">Take apart</button>
+                <button type="button" data-tool="in" aria-label="Zoom in">+</button>
+                <button type="button" data-tool="out" aria-label="Zoom out">−</button>
+                <button type="button" data-tool="reset">Reset</button>
+              </div>
+              <div class="cell3d-card" aria-live="polite"><strong>Choose a part</strong><p>Point at the model, tap it, or pick from the part list. Drag to turn the cell.</p></div>
+            </div>
+            <ul class="cell3d-parts" aria-label="Parts of the dual cell">
+              <li><button type="button" data-part="specimen">Metal specimen</button><p>The sample being tested, and the only wall between the two chambers. Hydrogen enters its charging face, diffuses through the metal and comes out on the detection face. It’s the working electrode for both circuits, so the leads clip to the tab that stays dry above the clamp.</p></li>
+              <li><button type="button" data-part="gaskets">Silicone gaskets</button><p>One on each side of the specimen. They seal the glass against the metal so the two solutions can’t mix, and their 16 mm opening sets how much of the specimen is exposed.</p></li>
+              <li><button type="button" data-part="charge-chamber">Charging chamber</button><p>Borosilicate glass jar for the entry side, where hydrogen is made. Its side arm carries the solution up to the specimen, and three angled ports take the purger and other fittings.</p></li>
+              <li><button type="button" data-part="detect-chamber">Detection chamber</button><p>The matching jar for the exit side, where hydrogen is measured. Keeping it separate means the only hydrogen it sees should be what came through the metal.</p></li>
+              <li><button type="button" data-part="charge-solution">Charging solution</button><p>Dilute sodium hydroxide. The charging current splits water at the specimen’s surface, which leaves hydrogen atoms there. Some of them soak into the metal and the rest bubble off.</p></li>
+              <li><button type="button" data-part="detect-solution">Detection solution</button><p>Also dilute sodium hydroxide. It carries current between the electrodes on this side while the specimen’s exit face is held at a potential that oxidizes hydrogen as it arrives.</p></li>
+              <li><button type="button" data-part="charge-counter">Charging counter electrode</button><p>A strip of 316 stainless foil that completes the charging circuit. It connects to the positive side of the supply, and the specimen connects to the negative side.</p></li>
+              <li><button type="button" data-part="detect-counter">Detection counter electrode</button><p>A second 316 strip that completes the potentiostat’s circuit. It balances the current from hydrogen oxidizing at the specimen, and that current is the measurement.</p></li>
+              <li><button type="button" data-part="reference">Reference electrode</button><p>A mercury/mercury oxide (Hg/HgO) electrode, which suits alkaline solutions. It gives the potentiostat a steady voltage to measure against, so the exit face can be held at a fixed potential.</p></li>
+              <li><button type="button" data-part="purger">Gas purger</button><p>Glass tube that bubbles gas through the solution. Nitrogen is the plan for full runs, because it sweeps out dissolved oxygen that would otherwise react at the metal and skew the currents.</p></li>
+              <li><button type="button" data-part="plates">Clamp plates</button><p>White PTFE plates that sit behind the glass flanges and squeeze the flanges, gaskets and specimen together. PTFE is soft enough to go easy on the glass, and it doesn’t conduct.</p></li>
+              <li><button type="button" data-part="screws">Clamp screws and grip nuts</button><p>Two stainless screws, one at each end of the plates, with knurled nuts to tighten by hand. Tightening them evenly keeps the pressure on the gaskets even, which helps prevent leaks.</p></li>
+              <li><button type="button" data-part="caps">Screw caps</button><p>Open-top caps that hold the red septa down on the jars.</p></li>
+              <li><button type="button" data-part="septa">Three-hole septa</button><p>Silicone discs that close the top of each jar. Their holes let the counter electrode in and leave a vent, so gas from the electrodes and the purger has a way out.</p></li>
+              <li><button type="button" data-part="plugs">Hole plugs</button><p>PTFE pegs that close the septum holes that aren’t in use.</p></li>
+              <li><button type="button" data-part="stoppers">Port stoppers</button><p>Silicone stoppers for the side ports. Plain ones close the ports that aren’t in use, and one with a hole holds the reference electrode in place.</p></li>
+            </ul>
+          </div>
+          <figcaption>Set up as it was for the first shakedown run in December 2026, with the leads and gas tubing left out. The shape is scaled from photos and the published sizes, so it isn’t a manufacturer’s drawing. The specimen and electrode foils are drawn thicker than they are, and the colors of the specimen and solutions are only there to tell them apart.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===== Hardware ===== -->
     <section class="section" aria-labelledby="hardware-title">
       <div class="container">
@@ -345,7 +398,7 @@
         <div class="tb-cell tb-name"><span class="tb-k">Drawn by</span><span class="tb-v">Randall Preston</span><span class="tb-sub">Mechanical Engineering, Villanova University</span></div>
         <div class="tb-cell"><span class="tb-k">Title</span><span class="tb-v">Engineering portfolio</span></div>
         <div class="tb-cell"><span class="tb-k">Sheet</span><span class="tb-v">ME³ Lab Research, 8 of 10</span></div>
-        <div class="tb-cell"><span class="tb-k">Revision</span><span class="tb-v">Dec 13, 2026</span></div>
+        <div class="tb-cell"><span class="tb-k">Revision</span><span class="tb-v">Dec 22, 2026</span></div>
         <div class="tb-cell"><span class="tb-k">Team</span><span class="tb-v">NovaRacing FSAE</span></div>
         <div class="tb-cell tb-links">
           <a href="https://www.linkedin.com/in/randall-preston/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>

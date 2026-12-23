@@ -9,7 +9,7 @@ projects/
   vu17.html             VU17 Design & Manufacturing (aero + drivetrain)
   vu18.html             VU18 Drivetrain Design
   beetlebot.html        BeetleBot (ME 2505 combat robot design, with CAD renders)
-  me3-lab.html          ME³ Lab research
+  me3-lab.html          ME³ Lab research, with the interactive 3D dual cell
   vu18-updates.html     Update feeds for the ongoing projects, opened by the "Project Updates"
   beetlebot-updates.html  button on each overview page. Posts use the same templates as
   me3-lab-updates.html  about.html (single photo, multi-photo carousel, text).
@@ -23,6 +23,8 @@ projects/
 assets/
   css/styles.css        All styling. Colors, fonts and spacing are tokens at the top.
   js/main.js            Menu, dropdown, scroll effects, photo lightbox, carousels
+  js/cell3d.js          The 3D dual cell on me3-lab.html (with css/cell3d.css, models/ds-cell.glb
+                        and js/vendor/three-cell.min.js)
   img/                  Web-optimized photos + blueprint SVG placeholders
   Randall-Preston-Resume.pdf
 tools/optimize-images.ps1   Resizes new photos for the site
@@ -82,6 +84,12 @@ along with each page's `<link rel="canonical">` and `og:url` lines, which hold t
 - **Header monogram:** the RP sprocket is an inline `<svg class="brand-mark">` in the header of all ten pages (letters
   are Big Shoulders outlines, colors come from the `.brand-mark` rules in `styles.css`). `assets/img/favicon.svg` is
   the same drawing with fixed colors. Change all ten pages and the favicon together.
+- **3D dual cell (`me3-lab.html`):** part names and descriptions are plain HTML in the `.cell3d-parts` list; the script
+  shows them on hover, tap and keyboard selection. `cell3d.js` holds which model pieces belong to each entry, their
+  colors and how far they move in "Take apart". The model loads only when a visitor scrolls near it, and
+  `me3-dual-cell-3d.jpg` plus the written list show if it can't load. After changing `cell3d.css`, `cell3d.js` or the
+  `.glb`, bump its `?v=` in `me3-lab.html`. `three-cell.min.js` is three.js r188 (MIT) cut down with esbuild to the
+  parts `cell3d.js` uses.
 - **New photos:** drop the original in `Media/`, then run
   ```
   powershell -ExecutionPolicy Bypass -File tools\optimize-images.ps1 -Source Media\my-photo.jpg -Name vu18-diff-mount
